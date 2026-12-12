@@ -1,3 +1,4 @@
+# Regression suite is served only on loopback; no deployment.
 import json
 import pathlib
 import subprocess
