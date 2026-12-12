@@ -643,7 +643,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "I can believe Jesus existed and was crucified. I just think the resurrection story grew after his death the way stories about important people often do.",
         "options": [
           {
-            "text": "That could happen. The first thing I would want to know is how early people started saying Jesus had risen.",
+            "text": "How early do you think people started claiming Jesus had risen? That's important if we're going to argue that the resurrection story developed over time.",
             "next": "paul",
             "grade": "strong",
             "note": "Good. You met the historical hypothesis directly and avoided an absolute claim about legends."
@@ -1066,10 +1066,10 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "But shared DNA is exactly what common ancestry predicts. Why treat common design as anything more than an escape hatch?",
         "options": [
           {
-            "text": "A common Designer also gives us a reason to expect shared architecture. Which genetic pattern are you referring to, and what does it establish about ancestry or the origin of the system?",
+            "text": "Think about an engineer who uses some of the same parts in different machines. A common Designer gives us a reason to expect similarities too. Which genetic evidence are you thinking of?",
             "next": "gaps",
             "grade": "strong",
-            "note": "Good. You offered a positive reason for common design and asked what the specific evidence establishes instead of accepting a conclusion in advance."
+            "note": "Good. You gave a reason to consider common design and asked what the particular evidence shows."
           },
           {
             "text": "Shared DNA actually fits common design very well because intelligent designers often reuse successful patterns, especially when they are building related systems.",
@@ -1123,7 +1123,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
       "models": [
         "I would first ask what he thinks a scientific explanation replaces. Does he mean that once we know a natural mechanism, God is no longer needed as an explanation at any level, or is he objecting specifically to design arguments that rely on missing mechanisms? Those are different claims.",
         "I would agree that mutation and natural selection explain real biological change. The next question is what they are being asked to explain. The course separates observed change from larger claims about universal common ancestry, biological information, coordinated molecular machinery, and the origin of life.",
-        "A common Designer gives us reason to expect repeated successful structures and shared genetic architecture. Specific genetic patterns deserve examination on their own merits. Even evidence for ancestry is not evidence that every complex system arose through unguided mechanisms. Those are distinct claims."
+        "An engineer can use the same parts in different machines. Why wouldn't we expect similarities between living things if they have a common Designer? We still need to look at the particular genetic evidence. Even showing that two organisms share an ancestor doesn't explain how all their information and machinery came about."
       ],
       "studies": "Studies 3, 5–7, and 23",
       "studyId": 23
