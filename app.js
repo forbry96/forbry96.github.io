@@ -11,7 +11,9 @@ const bonusStudyIds = lessonModules.filter(m => !m.core).flatMap(m => m.studyIds
 const STORAGE_KEY = 'classicalApologeticsProgressV3';
 
 const defaultState = () => ({
-  version: 7,
+  version: 8,
+  drafts: {},
+  preRetake: null,
   completed: [],
   practiced: [],
   pre: null,
@@ -54,7 +56,7 @@ function normalizeState(raw){
   };
   base.completed = Array.isArray(raw.completed) ? [...new Set(raw.completed.map(remapLegacyId).filter(id => ids.has(id)))] : [];
   base.practiced = Array.isArray(raw.practiced) ? [...new Set(raw.practiced.map(remapLegacyId).filter(id => ids.has(id)))] : [];
-  for(const type of ['pre','post']){
+  for(const type of ['pre','preRetake','post']){
     const r = raw[type];
     if(r && Number.isFinite(Number(r.score)) && Number.isFinite(Number(r.total))){
       base[type] = {score:Number(r.score), total:Number(r.total), date:String(r.date || '')};
@@ -66,6 +68,12 @@ function normalizeState(raw){
       base[key] = {score:Number(r.score), total:Number(r.total), date:String(r.date || '')};
     }
   }
+  // Older zero scores cannot be distinguished from genuinely completed zero scores.
+  if(raw.drafts && typeof raw.drafts === 'object' && !Array.isArray(raw.drafts)){
+    for(const [key,value] of Object.entries(raw.drafts)){
+      if(/^(study:\d+|step[12]:(challenge|pushback|recall)|build:[\w-]+:\d+|study20:recall)$/.test(key) && typeof value === 'string' && value.length<=20000) base.drafts[key]=value;
+    }
+  }
   return base;
 }
 
@@ -75,9 +83,59 @@ function loadState(){
 }
 let progressState = loadState();
 
+function persistState(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState)); return true; }
+  catch { return false; }
+}
+
+function bindDraft(el,key){
+  if(!el) return;
+  el.maxLength=20000;
+  el.value=progressState.drafts[key] || '';
+  const note=document.createElement('p');
+  note.className='step-check-note';
+  note.setAttribute('aria-live','polite');
+  note.textContent='Responses stay in this browser and are included in progress exports.';
+  const clear=document.createElement('button');
+  clear.type='button';
+  clear.className='button light';
+  clear.textContent='Clear response';
+  el.after(note,clear);
+  const store=()=>{
+    if(el.value) progressState.drafts[key]=el.value;
+    else delete progressState.drafts[key];
+    note.textContent=persistState()?'Response saved in this browser and included in progress exports.':'Browser storage is unavailable. Copy your response before leaving.';
+  };
+  el.addEventListener('input',store);
+  clear.addEventListener('click',()=>{el.value='';store();el.focus();});
+}
+
+function requireComplete(form,total){
+  const fields=[...form.querySelectorAll('fieldset')];
+  const missing=fields.filter(field=>!field.querySelector('input[type="radio"]:checked'));
+  if(!missing.length && total===fields.length) return true;
+  let message=form.querySelector('[data-incomplete-message]');
+  if(!message){
+    message=document.createElement('p');
+    message.setAttribute('data-incomplete-message','');
+    message.setAttribute('role','alert');
+    message.className='step-check-note';
+    form.appendChild(message);
+  }
+  message.textContent=missing.length?'Please answer the '+missing.length+' remaining question'+(missing.length===1?'':'s')+' before scoring. Your saved score has not changed.':'Please complete the assessment before scoring.';
+  missing[0]?.querySelector('input')?.focus();
+  return false;
+}
+
+function recordAssessment(type,score,total){
+  const result={score,total,date:new Date().toISOString()};
+  if(type==='pre' && progressState.pre) progressState.preRetake=result;
+  else progressState[type]=result;
+  saveState();
+}
+
 function saveState(){
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState)); }
-  catch { /* Site remains usable even if storage is unavailable. */ }
+  persistState();
   renderProgress();
   renderQuestions();
 }
@@ -103,6 +161,8 @@ function renderProgress(){
   if(coreLabel) coreLabel.textContent = `Core path: ${coreDone}/${totalCore}`;
   if(extraLabel) extraLabel.textContent = `Bonus lessons: ${bonusDone}/${bonusStudyIds.length}`;
   document.querySelector('#preScore').textContent = scoreLabel(progressState.pre);
+  const retake=document.querySelector('#preRetakeScore');
+  if(retake) retake.textContent=scoreLabel(progressState.preRetake);
   document.querySelector('#postScore').textContent = scoreLabel(progressState.post);
   const step1Score = document.querySelector('#step1Score');
   if(step1Score) step1Score.textContent = scoreLabel(progressState.step1Checkpoint);
@@ -560,15 +620,17 @@ function openQuestion(id){
   const currentIndex = ordered.findIndex(x=>x.id===q.id);
   const previous = currentIndex>0 ? ordered[currentIndex-1] : null;
   const next = currentIndex<ordered.length-1 ? ordered[currentIndex+1] : null;
-  html += `<div class="next-links"><span class="question-tag next-label">Keep going</span>${previous?`<button data-open-next="${previous.id}"> Previous: ${esc(previous.title)}</button>`:''}${next?`<button data-open-next="${next.id}">Next: ${esc(next.title)} </button>`:''}</div>`;
+  html += `<div class="next-links"><span class="question-tag next-label">Keep going</span>${previous?`<button data-open-next="${previous.id}"> Previous: ${esc(previous.title)}</button>`:''}${q.id===9?`<button data-open-quick="step1">Next: Step 1 Review + Checkpoint</button><button data-open-next="10">Skip review · Study 10</button>`:q.id===20?`<button data-open-quick="step2">Next: Step 2 Review + Checkpoint</button><button id="lessonPostTest" type="button">Skip review · Post-test</button>${next?`<button data-open-next="${next.id}">Optional: ${esc(next.title)}</button>`:''}`:next?`<button data-open-next="${next.id}">Next: ${esc(next.title)} </button>`:''}</div>`;
   html = `<button class="lesson-back" id="lessonBack" type="button">Back to course</button>${html}`;
   showModal(html, 'lesson');
   document.querySelector('#lessonBack').onclick = closeModal;
+  bindDraft(document.querySelector('#practiceInput'),'study:'+q.id);
   document.querySelector('#revealModel').onclick = () => {
     const answer = document.querySelector('#practiceInput').value.trim();
     if(answer) markPracticed(q.id);
     document.querySelector('#modelHolder').innerHTML = `<div class="model"><h4>One possible response</h4><p>${esc(q.model)}</p>${answer?'':'<small>Write your own answer first if you want this question counted as practice.</small>'}</div>`;
   };
+  document.querySelector('#lessonPostTest')?.addEventListener('click',()=>{closeModal();renderTest('post');});
   document.querySelector('#toggleComplete').onclick = () => { toggleComplete(q.id); closeModal(); openQuestion(q.id); };
   document.querySelectorAll('[data-open-next]').forEach(btn=>btn.onclick=()=>{closeModal(); openQuestion(Number(btn.dataset.openNext));});
 }
@@ -605,13 +667,15 @@ function step1ChallengeHtml(r){
 }
 
 function wireStep1Challenge(r){
+  bindDraft(document.querySelector('#step1ChallengeInput'),'step1:challenge');
   const modelButton = document.querySelector('#step1ChallengeModel');
   if(modelButton){
     modelButton.onclick = () => {
       const answer = document.querySelector('#step1ChallengeInput')?.value.trim();
       document.querySelector('#step1ChallengeModelHolder').innerHTML = `<div class="step-check-model"><span>ONE POSSIBLE RESPONSE</span><p>${esc(r.challenge.model)}</p>${answer?'':'<small>You will get a better sense of what you remember if you answer before checking the model.</small>'}</div>`;
       document.querySelector('#step1PushbackHolder').innerHTML = `<div class="step-check-pushback"><span>ONE MORE PUSHBACK</span><blockquote>${esc(r.challenge.pushback)}</blockquote><label class="step-check-text-label" for="step1PushbackInput">How would you answer?</label><textarea id="step1PushbackInput" class="step-check-textarea" placeholder="Keep it short and answer the actual objection."></textarea><button class="button secondary" type="button" id="step1PushbackModel">Show a possible response</button><div id="step1PushbackModelHolder"></div></div>`;
-      document.querySelector('#step1PushbackModel').onclick = () => {
+      bindDraft(document.querySelector('#step1PushbackInput'),'step1:pushback');
+       document.querySelector('#step1PushbackModel').onclick = () => {
         const answer2 = document.querySelector('#step1PushbackInput')?.value.trim();
         document.querySelector('#step1PushbackModelHolder').innerHTML = `<div class="step-check-model"><span>ONE POSSIBLE RESPONSE</span><p>${esc(r.challenge.pushbackModel)}</p>${answer2?'':'<small>Answer first if you can, then compare it with the model.</small>'}</div>`;
       };
@@ -643,6 +707,7 @@ function openStep1QuickReference(options={}){
     <p class="modal-intro">${esc(r.intro)}</p>
     <p class="step-check-note">${esc(r.note)}</p>
     ${prior?`<p class="step-check-prior"><strong>Last checkpoint:</strong> ${prior.score}/${prior.total}</p>`:''}
+    <section class="step-check-section"><h3>Before you review (optional)</h3><p>Without looking below, explain what the Kalam would lose if the universe were eternal, and what question contingency would still ask.</p><textarea id="step1Recall" class="step-check-textarea" aria-label="Step 1 recall"></textarea><button class="button secondary" type="button" id="step1Skip">Skip review · Study 10</button></section>
     <div class="step-check-review">${reviewHtml}</div>
     <section class="step-check-synthesis"><span class="step-check-kicker">THE CASE SO FAR</span><h3>${esc(r.synthesisTitle)}</h3><p>${esc(r.synthesis)}</p></section>
     <section class="step-check-section" id="step1QuizSection">
@@ -656,6 +721,8 @@ function openStep1QuickReference(options={}){
 
   showModal(html, 'lesson');
   document.querySelector('#step1ReviewBack').onclick = closeModal;
+  bindDraft(document.querySelector('#step1Recall'),'step1:recall');
+  document.querySelector('#step1Skip').onclick=()=>{closeModal();openQuestion(10);};
   if(prior) wireStep1Challenge(r);
   if(options.scrollToQuiz){
     requestAnimationFrame(()=>document.querySelector('#step1QuizSection')?.scrollIntoView({block:'start'}));
@@ -663,6 +730,7 @@ function openStep1QuickReference(options={}){
 
   document.querySelector('#step1CheckpointForm').onsubmit = e => {
     e.preventDefault();
+    if(!requireComplete(e.currentTarget,r.questions.length)) return;
     let score = 0;
     const missed = [];
     const review = r.questions.map((item,i)=>{
@@ -675,8 +743,7 @@ function openStep1QuickReference(options={}){
       return `<div class="test-review ${correct?'right':'wrong'}"><strong>${correct?'✓':'×'} ${esc(item.q)}</strong><p>${esc(selectedText)}</p><p><strong>Best answer:</strong> ${esc(item.opts[item.a])}</p><p class="test-explanation">${esc(item.exp)}</p></div>`;
     }).join('');
 
-    progressState.step1Checkpoint = {score, total:r.questions.length, date:new Date().toISOString()};
-    saveState();
+    recordAssessment('step1Checkpoint',score,r.questions.length);
 
     const band = r.scoreBands.find(x=>score>=x.min) || r.scoreBands[r.scoreBands.length-1];
     const missedUnique = [];
@@ -716,21 +783,25 @@ function step2ChallengeHtml(r){
     <span class="step-check-kicker">KEEP PRACTICING</span>
     <h3>Use the case in a real conversation</h3>
     <p>Go back to any study you need. You can also use the Practice Lab to work through questions without following the course from the beginning every time.</p>
-    <button class="button primary" id="step2PracticeLab" type="button">Open the Practice Lab</button>
+    <button class="button primary" id="step2PostTest" type="button">Continue to the post-test</button>
+    <button class="button secondary" id="step2PracticeLab" type="button">Open the Practice Lab</button>
   </section>`;
 }
 
 function wireStep2Challenge(r){
+  bindDraft(document.querySelector('#step2ChallengeInput'),'step2:challenge');
   const btn = document.querySelector('#step2ChallengeModel');
   if(btn) btn.onclick = () => {
     const answer = document.querySelector('#step2ChallengeInput')?.value.trim();
     document.querySelector('#step2ChallengeModelHolder').innerHTML = `<div class="step-check-model"><span>ONE POSSIBLE RESPONSE</span><p>${esc(r.challenge.model)}</p>${answer?'':'<small>Try answering before checking the model if you can.</small>'}</div>`;
     document.querySelector('#step2PushbackHolder').innerHTML = `<div class="step-check-pushback"><span>ONE MORE PUSHBACK</span><blockquote>${esc(r.challenge.pushback)}</blockquote><label class="step-check-text-label" for="step2PushbackInput">What would you say?</label><textarea id="step2PushbackInput" class="step-check-textarea" placeholder="Give a short, direct answer."></textarea><button class="button secondary" id="step2PushbackModel" type="button">Show a possible response</button><div id="step2PushbackModelHolder"></div></div>`;
-    document.querySelector('#step2PushbackModel').onclick = () => {
+    bindDraft(document.querySelector('#step2PushbackInput'),'step2:pushback');
+     document.querySelector('#step2PushbackModel').onclick = () => {
       const answer2 = document.querySelector('#step2PushbackInput')?.value.trim();
       document.querySelector('#step2PushbackModelHolder').innerHTML = `<div class="step-check-model"><span>ONE POSSIBLE RESPONSE</span><p>${esc(r.challenge.pushbackModel)}</p>${answer2?'':'<small>Try your own answer before comparing it.</small>'}</div>`;
     };
   };
+  document.querySelector('#step2PostTest')?.addEventListener('click',()=>{closeModal();renderTest('post');});
   document.querySelector('#step2PracticeLab')?.addEventListener('click',()=>{
     closeModal();
     document.querySelector('#tools')?.scrollIntoView({behavior:'smooth',block:'start'});
@@ -753,6 +824,7 @@ function openStep2QuickReference(options={}){
     <span class="question-tag">REVIEW + CHECKPOINT · NOT A LESSON</span>
     <h2 id="modalTitle">${esc(r.title)}</h2><p class="modal-intro">${esc(r.intro)}</p><p class="step-check-note">${esc(r.note)}</p>
     ${prior?`<p class="step-check-prior"><strong>Last checkpoint:</strong> ${prior.score}/${prior.total}</p>`:''}
+    <section class="step-check-section"><h3>Before you review (optional)</h3><p>Without looking below, explain why the historical case for Jesus does not need to assume Scripture is inspired. What must still be established to reach Scripture’s authority?</p><textarea id="step2Recall" class="step-check-textarea" aria-label="Step 2 recall"></textarea><button class="button secondary" type="button" id="step2SkipPost">Skip review · Post-test</button></section>
     <div class="step-check-review">${sections}</div>
     <section class="step-check-synthesis"><span class="step-check-kicker">THE WHOLE ARGUMENT</span><h3>${esc(r.synthesisTitle)}</h3><p>${esc(r.synthesis)}</p></section>
     <section class="step-check-section" id="step2QuizSection"><span class="step-check-kicker">6-QUESTION CHECKPOINT</span><h3>${esc(r.checkpointTitle)}</h3><p>${esc(r.checkpointIntro)}</p>
@@ -762,10 +834,13 @@ function openStep2QuickReference(options={}){
     <div id="step2ChallengeHolder">${prior?step2ChallengeHtml(r):`<section class="step-check-section step-challenge-preview"><span class="step-check-kicker">CONVERSATION PRACTICE</span><h3>${esc(r.challenge.title)}</h3><p>After the checkpoint, answer a cumulative objection, compare your answer with a model, and handle a follow-up.</p></section>`}</div>`;
   showModal(html,'lesson');
   document.querySelector('#step2ReviewBack').onclick=closeModal;
+  bindDraft(document.querySelector('#step2Recall'),'step2:recall');
+  document.querySelector('#step2SkipPost').onclick=()=>{closeModal();renderTest('post');};
   if(prior) wireStep2Challenge(r);
   if(options.scrollToQuiz) requestAnimationFrame(()=>document.querySelector('#step2QuizSection')?.scrollIntoView({block:'start'}));
   document.querySelector('#step2CheckpointForm').onsubmit=e=>{
     e.preventDefault();
+    if(!requireComplete(e.currentTarget,r.questions.length)) return;
     let score=0;
     const missed=[];
     const review=r.questions.map((item,i)=>{
@@ -775,8 +850,7 @@ function openStep2QuickReference(options={}){
       if(correct) score++; else missed.push(item);
       return `<div class="test-review ${correct?'right':'wrong'}"><strong>${correct?'✓':'×'} ${esc(item.q)}</strong><p>${selected===null?'No answer selected.':'Your answer: '+esc(item.opts[selected])}</p><p><strong>Best answer:</strong> ${esc(item.opts[item.a])}</p><p class="test-explanation">${esc(item.exp)}</p></div>`;
     }).join('');
-    progressState.step2Checkpoint={score,total:r.questions.length,date:new Date().toISOString()};
-    saveState();
+    recordAssessment('step2Checkpoint',score,r.questions.length);
     const band=r.scoreBands.find(b=>score>=b.min)||r.scoreBands.at(-1);
     const reviewLinks=[];
     missed.forEach(item=>{if(!reviewLinks.some(x=>x.label===item.reviewLabel))reviewLinks.push({label:item.reviewLabel,ids:item.reviewStudyIds});});
@@ -983,8 +1057,9 @@ function renderBuildPrompt(){
   const total=1+(build.followUps||[]).length;
   const prompt=buildQuestionForStep(build,buildStep);
   const prior=buildAnswers.map((answer,i)=>`<div class="build-prior-turn"><span>${i===0?'Opening':'Follow-up '+i}</span><p class="build-prior-question">${esc(buildQuestionForStep(build,i))}</p><p class="build-prior-answer">${esc(answer)}</p></div>`).join('');
-  card.innerHTML=`<div class="prompt-meta">${esc(scenarioLevelName(scenario))} · ${esc(scenario.title)} · Response ${buildStep+1} of ${total}</div>${prior?`<div class="build-history">${prior}</div>`:''}<div class="prompt-objection">${esc(prompt)}</div><textarea id="promptAnswer" placeholder="Write what you would actually say..."></textarea><div class="prompt-actions"><button class="button" id="advanceBuild">${buildStep<total-1?'Continue conversation':'Finish and self-check'}</button></div><div id="promptModel"></div>`;
-  card.querySelector('#advanceBuild').onclick=()=>{
+  card.innerHTML=`<div class="prompt-meta">${esc(scenarioLevelName(scenario))} · ${esc(scenario.title)} · Response ${buildStep+1} of ${total}</div>${prior?`<div class="build-history">${prior}</div>`:''}<div class="prompt-objection">${esc(prompt)}</div><p class="step-check-note">Optional: say your answer aloud in 30 seconds. Ask a sincere follow-up, then leave room for a reply.</p><textarea id="promptAnswer" placeholder="Write what you would actually say..."></textarea><div class="prompt-actions"><button class="button" id="advanceBuild">${buildStep<total-1?'Continue conversation':'Finish and self-check'}</button></div><div id="promptModel"></div>`;
+  bindDraft(card.querySelector('#promptAnswer'),'build:'+scenario.id+':'+buildStep);
+   card.querySelector('#advanceBuild').onclick=()=>{
     const answer=card.querySelector('#promptAnswer').value.trim();
     if(!answer){
       card.querySelector('#promptAnswer').focus();
@@ -1009,7 +1084,7 @@ function renderBuildSelfCheck(){
     'I left room for the other person to answer rather than turning it into a speech.'
   ];
   const turns=buildAnswers.map((answer,i)=>`<div class="build-prior-turn"><span>${i===0?'Opening':'Follow-up '+i}</span><p class="build-prior-question">${esc(buildQuestionForStep(build,i))}</p><p class="build-prior-answer">${esc(answer)}</p></div>`).join('');
-  card.innerHTML=`<div class="prompt-meta">SELF-CHECK · ${esc(scenario.title)}</div><div class="build-history">${turns}</div><div class="build-self-check"><h4>Before you look at the model, check your own answer.</h4>${checks.map((c,i)=>`<label><input type="checkbox" id="selfCheck${i}"><span>${esc(c)}</span></label>`).join('')}</div><div class="prompt-actions"><button class="button" id="showPromptModel">Show model and debrief</button><button class="button light" id="retryBuild">Rewrite this one</button></div><div id="promptModel"></div>`;
+  card.innerHTML=`<div class="prompt-meta">SELF-CHECK · ${esc(scenario.title)}</div><div class="build-history">${turns}</div><div class="build-self-check"><h4>Before you look at the model, check your own answer. This is a self-check, not an independently graded assessment.</h4>${checks.map((c,i)=>`<label><input type="checkbox" id="selfCheck${i}"><span>${esc(c)}</span></label>`).join('')}</div><div class="prompt-actions"><button class="button" id="showPromptModel">Show model and debrief</button><button class="button light" id="retryBuild">Rewrite this one</button></div><div id="promptModel"></div>`;
   card.querySelector('#retryBuild').onclick=()=>{buildStep=0;buildAnswers=[];renderBuildPrompt();};
   card.querySelector('#showPromptModel').onclick=()=>{
     if(build.studyId) markPracticed(build.studyId);
@@ -1035,13 +1110,14 @@ function setPracticeMode(mode){
 function renderTest(type){
   const title = type === 'pre' ? 'Diagnostic pre-test' : 'Post-test';
   const intro = type === 'pre'
-    ? 'This is a baseline, not a grade. Answer what you know before working through the studies.'
+    ? (progressState.pre?'Your original baseline stays saved. This retake is recorded separately.':'This is a baseline, not a grade. Answer what you know before working through the studies.')
     : 'Use this after working through the material. The questions cover the same skills with different wording.';
   const items = tests[type];
   const form = items.map((item,i)=>`<fieldset class="test-question"><legend><span>${String(i+1).padStart(2,'0')}</span>${esc(item.q)}</legend>${item.opts.map((opt,j)=>`<label><input type="radio" name="test-${i}" value="${j}"><span>${esc(opt)}</span></label>`).join('')}</fieldset>`).join('');
   showModal(`<p class="detail-kicker">TEST YOURSELF</p><h2 id="modalTitle">${title}</h2><p class="wide-copy">${intro}</p><form id="testForm" class="test-form">${form}<button class="button primary" type="submit">Score my test</button></form><div id="testResults"></div>`);
   document.querySelector('#testForm').onsubmit = e => {
     e.preventDefault();
+    if(!requireComplete(e.currentTarget,items.length)) return;
     let score = 0;
     const review = items.map((item,i)=>{
       const picked = document.querySelector(`input[name="test-${i}"]:checked`);
@@ -1050,11 +1126,11 @@ function renderTest(type){
       if(correct) score++;
       return `<div class="test-review ${correct?'right':'wrong'}"><strong>${correct?'✓':'×'} ${esc(item.q)}</strong><p>${selected===null?'No answer selected. ':''}Correct answer: ${esc(item.opts[item.a])}</p>${item.exp?`<p class="test-explanation">${esc(item.exp)}</p>`:''}</div>`;
     }).join('');
-    progressState[type] = {score, total:items.length, date:new Date().toISOString()};
-    saveState();
+    const isRetake=type==='pre' && !!progressState.pre;
+    recordAssessment(type,score,items.length);
     const pct = Math.round((score/items.length)*100);
     document.querySelector('#testForm').remove();
-    document.querySelector('#testResults').innerHTML = `<div class="test-score"><span>${type==='pre'?'Baseline':'Result'}</span><strong>${score}/${items.length}</strong><b>${pct}%</b><p>${type==='pre'?'This is your baseline. Work through the studies and take the post-test when you are ready.':'Compare this with your pre-test. If a topic is still shaky, go back to that study and try it again.'}</p></div><details class="test-review-wrap"><summary>Review answers</summary>${review}</details>`;
+    document.querySelector('#testResults').innerHTML = `<div class="test-score"><span>${type==='pre'?(isRetake?'Retake result':'Baseline'):'Result'}</span><strong>${score}/${items.length}</strong><b>${pct}%</b><p>${type==='pre'?(isRetake?'Your original baseline remains saved in Progress.':'This is your baseline. Work through the studies and take the post-test when you are ready.'):'Compare this with your pre-test. If a topic is still shaky, go back to that study and try it again.'}</p></div><details class="test-review-wrap"><summary>Review answers</summary>${review}</details>`;
     document.querySelector('.modal-panel').scrollTop = 0;
   };
 }
@@ -1076,8 +1152,11 @@ function importProgress(file){
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
+      if(!confirm('Replace this browser’s saved progress and written responses with the selected backup?')) return;
       progressState = normalizeState(parsed.state || parsed);
+      buildStep=0; buildAnswers=[];
       saveState();
+      renderBuildPrompt();
       alert('Progress imported.');
     } catch {
       alert('I could not read that file. Choose a progress backup that was exported from this site.');
@@ -1087,10 +1166,12 @@ function importProgress(file){
 }
 
 function resetProgress(){
-  if(!confirm('Clear all saved study completion, practice, checkpoint, and test scores from this browser?')) return;
+  if(!confirm('Clear all saved study completion, practice, written responses, checkpoint, and test scores from this browser?')) return;
   progressState = defaultState();
   try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  buildStep=0; buildAnswers=[];
   saveState();
+  renderBuildPrompt();
 }
 
 // Search/filter and study cards

@@ -159,7 +159,8 @@
           <div class="progress-track" aria-label="Core study completion"><div id="progressFill" class="progress-fill"></div></div>
           <div class="progress-split"><span id="coreProgress">Core path: 0/20</span><span id="extraProgress">Bonus lessons: 0/3</span></div>
           <div class="progress-stats">
-            <div><span>Pre-test</span><strong id="preScore">Not taken</strong></div>
+            <div><span>Pre-test baseline</span><strong id="preScore">Not taken</strong></div>
+            <div><span>Latest pre-test retake</span><strong id="preRetakeScore">Not taken</strong></div>
             <div><span>Step 1 check</span><strong id="step1Score">Not taken</strong></div>
             <div><span>Step 2 check</span><strong id="step2Score">Not taken</strong></div>
             <div><span>Post-test</span><strong id="postScore">Not taken</strong></div>
@@ -179,6 +180,8 @@
             <h3>Diagnostic pre-test</h3>
             <p>Take this before Study 1 to get a starting score you can compare with your post-test later.</p>
             <button class="button secondary" id="startPreTest" type="button">Take the pre-test</button>
+            <button class="button secondary" type="button" data-open-quick="step1">Step 1 Review + Checkpoint</button>
+            <button class="button secondary" type="button" data-open-quick="step2">Step 2 Review + Checkpoint</button>
           </article>
           <article class="test-card">
             <span class="test-label">AFTER THE COURSE</span>
@@ -309,6 +312,6 @@
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="backdrop" data-close="1"></div><div class="modal-panel"><button class="close" id="closeModal" aria-label="Close">×</button><div id="modalBody"></div></div></div>
 <script src="content.js?v=20261112-1"></script>
 <script src="data-practiceScenarios.js?v=20260929-3"></script>
-<script src="app.js?v=20261019-1"></script>
+<script src="app.js?v=20261211-audit-1"></script>
 </body>
 </html>
