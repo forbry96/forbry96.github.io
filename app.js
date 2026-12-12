@@ -596,12 +596,20 @@ function openQuestion(id){
 
   const evidenceHeading = q.lesson?.heading || 'Build the case';
   html += `<section class="learning-phase evidence-teaching-block simplified-evidence"><div class="phase-badge">2</div><div class="phase-content"><span class="lesson-kicker">THE EVIDENCE</span><h3>${esc(evidenceHeading)}</h3>${evidenceNarrativeHtml(q)}</div></section>`;
+  if(q.id===19) html += "<section class=\"step-check-section\"><h3>Two different questions</h3><div class=\"step-check-review-grid\"><article><h4>Canon: Which books?</h4><p>James was disputed in some churches and recognized by many others. Athanasius later listed it among the New Testament books.</p></article><article><h4>Text: Which wording?</h4><p>Mark 16:9–20 appears in many manuscripts but is absent from two early Greek copies. That raises a question about the ending of Mark, not its place in Scripture.</p></article></div></section>";
+  if(q.id===20) html += "<section class=\"step-check-section\"><h3>Can you reconstruct the case?</h3><p>Without looking back, write the links from God’s existence to Scripture’s authority. Then check your outline.</p><textarea id=\"study20Recall\" class=\"step-check-textarea\" aria-label=\"Reconstruct the cumulative case\"></textarea><details class=\"inline-checkpoint\"><summary>Reveal the chain</summary><ol><li><strong>Creator:</strong> compare the arguments for God and His character.</li><li><strong>Jesus:</strong> investigate the sources, His claims, death, and resurrection.</li><li><strong>Authority:</strong> if a truthful God vindicated Jesus, examine what Jesus taught and authorized.</li><li><strong>Scripture:</strong> identify the writings that carry that witness and recover their wording.</li><li><strong>Conclusion:</strong> if these writings genuinely communicate the truthful God’s revelation, trust what they affirm and interpret carefully.</li></ol></details></section>";
+  const cumulativeRecall={
+    4:['If the universe had no beginning, what question from Study 3 would remain?','Why contingent reality exists at all. A beginningless universe is not automatically necessary.'],
+    10:['What earlier arguments give independent reason to consider divine action possible?','The cumulative case for a Creator from dependence, beginnings, design, fine-tuning, morality, and reason.'],
+    16:['Why do the earlier arguments about God’s character matter for the resurrection?','The historical event needs interpretation: a truthful God vindicating Jesus gives reason to take His claims seriously.']
+  }[q.id];
+  if(cumulativeRecall) html += '<details class="inline-checkpoint"><summary><span class="check-label">QUICK RECALL</span><strong>'+esc(cumulativeRecall[0])+'</strong><span class="check-action">Reveal answer</span></summary><div class="checkpoint-answer"><p>'+esc(cumulativeRecall[1])+'</p></div></details>';
   const jordanResolution = (typeof jordanResolutions !== 'undefined' && jordanResolutions[q.id]) ? jordanResolutions[q.id] : q.resolution;
   if(jordanResolution?.lines?.length){
     html += `<section class="jordan-story jordan-resolution"><div class="jordan-story-label">BACK ON THE WALK</div><h3>${esc(jordanResolution.title || 'Jordan’s question answered')}</h3><div class="jordan-story-copy">${jordanResolution.lines.map(line=>`<p>${esc(line)}</p>`).join('')}</div></section>`;
   }
 
-  html += `<section class="learning-phase practice-phase"><div class="phase-badge">3</div><div class="phase-content"><span class="lesson-kicker">PRACTICE · NEW SCENARIO</span><h3>Use what you learned in a different situation</h3><div class="practice-box embedded-practice"><p><strong>${esc(q.practice)}</strong></p><textarea id="practiceInput" placeholder="Write your answer before checking the model..."></textarea><button class="button light practice-btn" id="revealModel">Show one model response</button><div id="modelHolder"></div></div></div></section>`;
+  html += `<section class="learning-phase practice-phase"><div class="phase-badge">3</div><div class="phase-content"><span class="lesson-kicker">PRACTICE · NEW SCENARIO</span><h3>Use what you learned in a different situation</h3><div class="practice-box embedded-practice"><p><strong>${esc(q.practice)}</strong></p><textarea id="practiceInput" aria-label="Your lesson application response" placeholder="Write your answer before checking the model..."></textarea><button class="button light practice-btn" id="revealModel">Show one model response</button><div id="modelHolder"></div></div></div></section>`;
 
   html += `<details class="challenges-details"><summary><div><span class="lesson-kicker">COMMON OBJECTIONS</span><strong>Open the main challenges and responses</strong></div><span class="details-mark" aria-hidden="true">+</span></summary><div class="challenges-body">${q.pressure.map(x=>`<div class="pressure"><strong>${esc(x[0])}</strong><span>${esc(x[1])}</span></div>`).join('')}</div></details>`;
   if(q.conversationTips?.length){
@@ -625,6 +633,7 @@ function openQuestion(id){
   showModal(html, 'lesson');
   document.querySelector('#lessonBack').onclick = closeModal;
   bindDraft(document.querySelector('#practiceInput'),'study:'+q.id);
+  if(q.id===20) bindDraft(document.querySelector('#study20Recall'),'study20:recall');
   document.querySelector('#revealModel').onclick = () => {
     const answer = document.querySelector('#practiceInput').value.trim();
     if(answer) markPracticed(q.id);
@@ -867,7 +876,7 @@ function openStep2QuickReference(options={}){
 
 let lastFocusedBeforeModal = null;
 function showModal(html, mode='default'){
-  lastFocusedBeforeModal = document.activeElement;
+  if(document.querySelector('#modal').classList.contains('hidden')) lastFocusedBeforeModal = document.activeElement;
   document.querySelector('#modalBody').innerHTML = html;
   const modal = document.querySelector('#modal');
   modal.classList.toggle('lesson-mode', mode==='lesson');
@@ -1057,7 +1066,7 @@ function renderBuildPrompt(){
   const total=1+(build.followUps||[]).length;
   const prompt=buildQuestionForStep(build,buildStep);
   const prior=buildAnswers.map((answer,i)=>`<div class="build-prior-turn"><span>${i===0?'Opening':'Follow-up '+i}</span><p class="build-prior-question">${esc(buildQuestionForStep(build,i))}</p><p class="build-prior-answer">${esc(answer)}</p></div>`).join('');
-  card.innerHTML=`<div class="prompt-meta">${esc(scenarioLevelName(scenario))} · ${esc(scenario.title)} · Response ${buildStep+1} of ${total}</div>${prior?`<div class="build-history">${prior}</div>`:''}<div class="prompt-objection">${esc(prompt)}</div><p class="step-check-note">Optional: say your answer aloud in 30 seconds. Ask a sincere follow-up, then leave room for a reply.</p><textarea id="promptAnswer" placeholder="Write what you would actually say..."></textarea><div class="prompt-actions"><button class="button" id="advanceBuild">${buildStep<total-1?'Continue conversation':'Finish and self-check'}</button></div><div id="promptModel"></div>`;
+  card.innerHTML=`<div class="prompt-meta">${esc(scenarioLevelName(scenario))} · ${esc(scenario.title)} · Response ${buildStep+1} of ${total}</div>${prior?`<div class="build-history">${prior}</div>`:''}<div class="prompt-objection">${esc(prompt)}</div><p class="step-check-note">Optional: say your answer aloud in 30 seconds. Ask a sincere follow-up, then leave room for a reply.</p><textarea id="promptAnswer" aria-label="Your conversation response" placeholder="Write what you would actually say..."></textarea><div class="prompt-actions"><button class="button" id="advanceBuild">${buildStep<total-1?'Continue conversation':'Finish and self-check'}</button></div><div id="promptModel"></div>`;
   bindDraft(card.querySelector('#promptAnswer'),'build:'+scenario.id+':'+buildStep);
    card.querySelector('#advanceBuild').onclick=()=>{
     const answer=card.querySelector('#promptAnswer').value.trim();
@@ -1152,8 +1161,10 @@ function importProgress(file){
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
+      const incoming=parsed?.state || parsed;
+      if(!incoming || typeof incoming!=='object' || !Array.isArray(incoming.completed)) throw new Error('Invalid backup');
       if(!confirm('Replace this browser’s saved progress and written responses with the selected backup?')) return;
-      progressState = normalizeState(parsed.state || parsed);
+      progressState = normalizeState(incoming);
       buildStep=0; buildAnswers=[];
       saveState();
       renderBuildPrompt();

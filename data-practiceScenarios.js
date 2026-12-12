@@ -19,7 +19,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
             "note": "True as far as it goes, but it lets the bad premise stand. The first job is to correct what the argument actually says."
           },
           {
-            "text": "The argument needs to be stated more carefully. Kalam says things that begin need a cause; contingency asks why dependent things exist.",
+            "text": "I would put the argument a little differently. Kalam asks what caused things that begin; contingency asks why dependent things exist at all.",
             "next": "special",
             "grade": "strong",
             "note": "Good. You corrected the premise before defending the conclusion."
@@ -316,7 +316,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "I am not saying science has disproved God. I just notice that the more science explains, the less work there seems to be for God to do.",
         "options": [
           {
-            "text": "When you say science leaves less room for God, do you mean natural explanations replace God, or that Christians only appeal to God when science gets stuck?",
+            "text": "Do you mean that explaining how nature works makes God unnecessary, or that Christians only appeal to God when science gets stuck?",
             "next": "natural",
             "grade": "strong",
             "note": "Good. You separated two different objections before answering either one."
@@ -643,7 +643,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "I can believe Jesus existed and was crucified. I just think the resurrection story grew after his death the way stories about important people often do.",
         "options": [
           {
-            "text": "That is possible in principle. I would start by asking how early the resurrection claim appears instead of assuming either that legends did or did not develop.",
+            "text": "That could happen. The first thing I would want to know is how early people started saying Jesus had risen.",
             "next": "paul",
             "grade": "strong",
             "note": "Good. You met the historical hypothesis directly and avoided an absolute claim about legends."
@@ -768,7 +768,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "My sister lost a baby. I do not want a lecture about free will. I cannot see how a loving God can watch something like that happen.",
         "options": [
           {
-            "text": "I am really sorry. I would not pretend I know why that happened. Do you want to talk about the argument, or mostly about what your family is carrying?",
+            "text": "I am so sorry about your sister's baby. I do not know why that happened. Would you rather talk about it, or about what this means for your faith?",
             "next": "evidence",
             "grade": "strong",
             "note": "Good. You acknowledged the person and clarified whether an argument is even appropriate."
@@ -871,7 +871,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "Then he says, “Saying God might have reasons we cannot see sounds like a way to protect your belief from any evidence.”"
       ],
       "models": [
-        "I am sorry. I am not going to pretend I know why this happened or try to make it sound smaller than it is. If you want, we can talk about what suffering means for belief in God, but I also do not want to turn your grief into a debate if that is not what you need right now.",
+        "I am so sorry. I will not pretend to know why this happened. Would you like to talk about the loss, or about the question it has raised for you?",
         "I think suffering can count as evidence in the discussion. The question is what exactly it establishes and how strongly, especially when it is weighed with the rest of the evidence for and against God. I would not tell you the pain is irrelevant.",
         "That would be a bad answer if I used “unknown reasons” to make every possible amount of suffering count for nothing. The narrower point is that my not seeing a sufficient reason does not prove there cannot be one. The actual scale and character of suffering still have to be considered honestly."
       ],
@@ -893,7 +893,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "You keep quoting the New Testament to prove Jesus rose, then you use Jesus to prove the New Testament is God’s Word. That sounds circular.",
         "options": [
           {
-            "text": "It would be circular if I assumed inspiration first. The historical case starts by treating New Testament writings as ancient sources and asking what they support.",
+            "text": "It would be circular if I assumed inspiration first. But we can read these writings as historical sources and ask what evidence they give us.",
             "next": "bias",
             "grade": "strong",
             "note": "Good. You distinguished historical use from the later theological conclusion."
@@ -1066,7 +1066,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "But shared DNA is exactly what common ancestry predicts. Why treat common design as anything more than an escape hatch?",
         "options": [
           {
-            "text": "Shared DNA is real evidence. Common ancestry interprets it one way; common design can expect reused structures too. The larger explanations still have to be compared.",
+            "text": "Shared DNA is real evidence. Reused useful parts can fit design, but shared viral remnants at corresponding locations also need an explanation. Which evidence are you thinking of?",
             "next": "gaps",
             "grade": "strong",
             "note": "Good. You acknowledged the evidence instead of pretending genetic similarity is irrelevant."
@@ -1123,7 +1123,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
       "models": [
         "I would first ask what he thinks a scientific explanation replaces. Does he mean that once we know a natural mechanism, God is no longer needed as an explanation at any level, or is he objecting specifically to design arguments that rely on missing mechanisms? Those are different claims.",
         "I would agree that mutation and natural selection explain real biological change. The next question is what they are being asked to explain. The course separates observed change from larger claims about universal common ancestry, biological information, coordinated molecular machinery, and the origin of life.",
-        "The similarities are real and should not be waved away. Common ancestry interprets them one way, while common design can also predict reused structures. Then the discussion has to move beyond one similarity and compare how the larger explanations fit the whole body of evidence."
+        "Similar useful features are compatible with common design. But common ancestry also predicts patterns of inherited changes, such as shared viral insertions at matching locations. A design account needs to address those specific patterns, not just similarities in useful structures."
       ],
       "studies": "Studies 3, 5–7, and 23",
       "studyId": 23
@@ -1143,16 +1143,16 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "After my family lost a child, some church leaders gave us canned answers and acted like questions showed weak faith. Since then I have had a hard time trusting either the church or the idea of a loving God.",
         "options": [
           {
-            "text": "There are several things tangled together there. What happened with the church, and which part is making Christianity hardest for you to trust right now?",
+            "text": "I am so sorry. You deserved better from those leaders. Would you rather tell me what happened, or talk about the question it left you with?",
             "next": "leaders",
             "grade": "strong",
-            "note": "Good. You did not turn grief into a philosophy exercise, and you gave him room to identify the real issue."
+            "note": "Good. You acknowledged the loss and gave your friend room to choose what to discuss, rather than starting with a philosophical analysis."
           },
           {
             "text": "The free-will defense is not the only Christian answer to suffering, so I would not assume your loss leaves Christianity without any serious response.",
             "next": "leaders",
             "grade": "mixed",
-            "note": "True, but he explicitly told you he does not want that kind of lecture right now."
+            "note": "This may be relevant later, but it moves straight into a defense rather than acknowledging the family's loss."
           },
           {
             "text": "Bad church leaders can do real damage, but their failure does not by itself tell us whether the central claims about Jesus are historically true.",
@@ -1246,7 +1246,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "Then he says, “And I still cannot see how a loving God lets a baby die.”"
       ],
       "models": [
-        "I would not start by defending the church or giving you a theory of suffering. What happened with the leaders matters, and the loss matters. If you are willing, I would first want to know which part you want to talk about, because those are connected for you but they are not exactly the same question.",
+        "I am so sorry. You deserved better from those leaders. Would you rather tell me what happened, or talk about the question it left you with?",
         "I would not ask you to trust a source just because it is Christian. We can examine the New Testament documents as historical sources before deciding they are inspired, looking at their date, claims, earlier traditions, connections to witnesses, and how they fit the rest of the evidence.",
         "I do not know why God allowed that particular loss, and I would not tell you I do. The problem of evil can be discussed philosophically, but a philosophical answer is not the same thing as explaining why this happened to your family. Christianity gives reasons to think suffering is not meaningless, but it does not require us to call death good."
       ],
@@ -1268,7 +1268,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "Okay, then answer this: who created God, why does evolution look true, why should I trust a Bible that has been copied for centuries, and why would a good God allow children to suffer?",
         "options": [
           {
-            "text": "I would not answer all four at once. They are different questions. Which one matters most to you, so we can actually finish one conversation?",
+            "text": "Those are all worth discussing. Which one matters most to you? I'd rather give that question a fair answer than rush through all four.",
             "next": "pick",
             "grade": "strong",
             "note": "Good. You controlled the scope without dodging the questions."
