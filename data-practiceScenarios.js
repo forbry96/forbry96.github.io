@@ -1042,10 +1042,10 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "Mostly the first one. If evolution can explain biological complexity naturally, why bring design into it?",
         "options": [
           {
-            "text": "A natural mechanism and a design question are not always rivals. We can ask what mutation and selection explain, then ask what explains the larger system.",
+            "text": "Natural selection explains real biological changes. But has the proposed mechanism been shown to produce the information and coordinated machinery we're discussing? That's the claim we need to examine.",
             "next": "dna",
             "grade": "strong",
-            "note": "Good. You did not deny observed biological change, and you kept the larger design question open."
+            "note": "Good. You distinguished observed change from the much larger claim about the origin of biological complexity, and asked for evidence for that claim."
           },
           {
             "text": "Evolution can explain small changes within living things, but it has not shown how genuinely new biological information or complex machinery can arise naturally.",
@@ -1066,10 +1066,10 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
         "text": "But shared DNA is exactly what common ancestry predicts. Why treat common design as anything more than an escape hatch?",
         "options": [
           {
-            "text": "Shared DNA is real evidence. Reused useful parts can fit design, but shared viral remnants at corresponding locations also need an explanation. Which evidence are you thinking of?",
+            "text": "A common Designer also gives us a reason to expect shared architecture. Which genetic pattern are you referring to, and what does it establish about ancestry or the origin of the system?",
             "next": "gaps",
             "grade": "strong",
-            "note": "Good. You acknowledged the evidence instead of pretending genetic similarity is irrelevant."
+            "note": "Good. You offered a positive reason for common design and asked what the specific evidence establishes instead of accepting a conclusion in advance."
           },
           {
             "text": "Shared DNA actually fits common design very well because intelligent designers often reuse successful patterns, especially when they are building related systems.",
@@ -1123,7 +1123,7 @@ practiceScenarios.splice(0, practiceScenarios.length, ...[
       "models": [
         "I would first ask what he thinks a scientific explanation replaces. Does he mean that once we know a natural mechanism, God is no longer needed as an explanation at any level, or is he objecting specifically to design arguments that rely on missing mechanisms? Those are different claims.",
         "I would agree that mutation and natural selection explain real biological change. The next question is what they are being asked to explain. The course separates observed change from larger claims about universal common ancestry, biological information, coordinated molecular machinery, and the origin of life.",
-        "Similar useful features are compatible with common design. But common ancestry also predicts patterns of inherited changes, such as shared viral insertions at matching locations. A design account needs to address those specific patterns, not just similarities in useful structures."
+        "A common Designer gives us reason to expect repeated successful structures and shared genetic architecture. Specific genetic patterns deserve examination on their own merits. Even evidence for ancestry is not evidence that every complex system arose through unguided mechanisms. Those are distinct claims."
       ],
       "studies": "Studies 3, 5–7, and 23",
       "studyId": 23
