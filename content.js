@@ -7,7 +7,7 @@ const questions =[
     "teaser": "Learn how to find what an argument is claiming and whether its reasons really support it.",
     "lesson": {
       "heading": "How to evaluate an argument well",
-      "body": "In this course, an argument isn't a fight. It's a set of reasons offered in support of a conclusion. The conclusion is what the person is trying to prove, and the premises are the reasons they are giving for believing it.\n\nOne way to look at this is to separate two questions. First, does the conclusion actually follow from the premises? That is what validity is asking. Second, are the premises themselves true? When an argument is valid and its premises are true, it is sound.\n\nA valid argument can still reach a false conclusion if one of its premises is false. For example, suppose someone says that all dogs can fly, their Labrador is a dog, therefore their Labrador can fly. The conclusion follows from the premises, but the argument is obviously not sound because the first premise is false. So we cannot only ask whether the reasoning works. We also have to ask whether there is good evidence for the premises.\n\nNot every argument in apologetics will work like a strict deduction. Historical questions often require us to compare several explanations and ask which one best accounts for the evidence. We will do this later with the resurrection. If one explanation accounts for more of the evidence with fewer problems than the alternatives, then we have better reason to accept it.\n\nSo simply saying, “Maybe something else happened,” is not enough to answer an argument. A possible alternative is not automatically a good alternative. It still needs evidence, and it needs to explain the facts at least as well as the explanation it is trying to replace.",
+      "body": "In this course, an argument isn't a fight. It's a set of reasons offered in support of a conclusion. The conclusion is what the person is trying to prove, and the premises are the reasons they are giving for believing it. Before answering someone, make sure you understand the claim. A simple question like “What do you mean by that?” can prevent you from giving a good answer to the wrong question.\n\nOne way to look at this is to separate two questions. First, does the conclusion actually follow from the premises? That is what validity is asking. Second, are the premises themselves true? When an argument is valid and its premises are true, it is sound.\n\nA valid argument can still reach a false conclusion if one of its premises is false. For example, suppose someone says that all dogs can fly, their Labrador is a dog, therefore their Labrador can fly. The conclusion follows from the premises, but the argument is obviously not sound because the first premise is false. So we cannot only ask whether the reasoning works. We also have to ask whether there is good evidence for the premises.\n\nNot every argument in apologetics will work like a strict deduction. Historical questions often require us to compare several explanations and ask which one best accounts for the evidence. We will do this later with the resurrection. If one explanation accounts for more of the evidence with fewer problems than the alternatives, then we have better reason to accept it.\n\nSo simply saying, “Maybe something else happened,” is not enough to answer an argument. A possible alternative is not automatically a good alternative. It still needs evidence, and it needs to explain the facts at least as well as the explanation it is trying to replace.",
       "facts": [
         "Validity is about logical structure; soundness adds true premises.",
         "A premise should have some reason or evidence behind it rather than merely restating the conclusion.",
@@ -123,7 +123,7 @@ const questions =[
         "Valid means the conclusion follows if the premises are true. Sound means the argument is valid and its premises are true."
       ]
     ],
-    "conclusion": "A good argument needs two things: the conclusion has to follow, and the premises have to be true.",
+    "conclusion": "For a deductive argument, the conclusion must follow from true premises. For a historical argument, compare the explanations and ask which one best fits the evidence.",
     "thread": "Before we argue about God or the resurrection, we need one basic habit: know what a claim is trying to prove and whether its reasons actually get us there.",
     "bigIdea": "A good argument gives reasons that actually support a conclusion. First test the reasoning, then test whether the reasons are true.",
     "checkpoints": [
@@ -148,6 +148,7 @@ const questions =[
       ]
     },
     "conversationTips": [
+      "Before giving an answer, ask a sincere question if you are unsure what the person actually means.",
       "A long argument gets much easier to answer once you slow it down and find the conclusion and the main reasons supporting it.",
       "There is no reason to answer five claims at once. Take one premise or one step in the reasoning and deal with that first.",
       "If an argument fails, say that clearly, but do not act as though the conclusion has automatically been disproved. It may still have better arguments behind it."
@@ -931,7 +932,7 @@ const questions =[
     "teaser": "DNA carries instructions, and living cells contain machinery whose parts work together. Do those features point to a Designer?",
     "lesson": {
       "heading": "Where did life's information and machinery come from?",
-      "body": "Think back to the note about dinner being in the fridge. You would know somebody wrote it because the letters form a message. We recognize that kind of arrangement as the work of a mind.\n\nNow consider DNA. The order of its four bases matters because cells use those sequences to make proteins and control when they are made. The cell has machinery that copies and reads those instructions. Change the sequence, and you can change what the cell produces. The chemicals carry information that the cell actually uses.\n\nWe know intelligence can produce instructions, write code, and put machines together for a purpose. Stephen Meyer argues that intelligence is the best explanation for the origin of the biological information life depends on. That raises a question about the beginning of life itself: where did the first living system get the information it needed?\n\nHow did life begin in the first place? Scientists have proposed ways that nonliving chemistry might have led to life, and laboratory experiments have reproduced some possible steps. But no complete proposal has been established as the route life actually took. That uncertainty does not prove design. A laboratory experiment can show that a chemical process works under certain conditions. The fact that researchers arranged those conditions does not mean the chemistry could never occur naturally. We still have to compare the proposed natural routes with intelligent design and ask which explanation accounts for the information, copying, and reproduction required by the earliest living systems.\n\nThe machinery inside cells gives us another reason to think about design. The bacterial flagellum is a tiny motor that helps certain bacteria move. A rotating motor, a hook, and a long filament work together to propel the bacterium.\n\nMichael Behe uses the term irreducible complexity for systems whose present function depends on several parts working together. Remove an essential part of the flagellum, and the motor stops doing its job. Behe asks how these parts could have come together without a plan. Researchers have proposed earlier stages in which some components served different functions, and certain flagellar parts resemble those in other bacterial systems. The design argument has to address those proposals. The fact that the motor needs several parts today does not establish that earlier stages could not have functioned differently.\n\nWe know minds can produce instructions and working machines, and we've already considered reasons for believing in an intelligent Creator. That is why I see design as a serious explanation for life's information and machinery. The competing natural explanations still deserve to be tested.",
+      "body": "Think back to the note about dinner being in the fridge. You would know somebody wrote it because the letters form a message. We recognize that kind of arrangement as the work of a mind.\n\nNow consider DNA. The order of its four bases matters because cells use those sequences to make proteins and control when they are made. The cell has machinery that copies and reads those instructions. Change the sequence, and you can change what the cell produces. The chemicals carry information that the cell actually uses.\n\nWe know intelligence can produce instructions, write code, and put machines together for a purpose. Stephen Meyer argues that intelligence is the best explanation for the origin of the biological information life depends on. That raises a question about the beginning of life itself: where did the first living system get the information it needed?\n\nHow did life begin in the first place? Scientists have proposed ways that nonliving chemistry might have led to life, and laboratory experiments have reproduced some possible steps. But no complete proposal has been established as the route life actually took. That uncertainty does not prove design. A laboratory experiment can show that a chemical process works under certain conditions. The fact that researchers arranged those conditions does not mean the chemistry could never occur naturally. Ask whether the materials, conditions, and necessary intermediate steps could plausibly occur outside the laboratory. We still have to compare the proposed natural routes with intelligent design and ask which explanation accounts for the information, copying, and reproduction required by the earliest living systems.\n\nThe machinery inside cells gives us another reason to think about design. The bacterial flagellum is a tiny motor that helps certain bacteria move. A rotating motor, a hook, and a long filament work together to propel the bacterium.\n\nMichael Behe uses the term irreducible complexity for systems whose present function depends on several parts working together. Remove an essential part of the flagellum, and the motor stops doing its job. Behe asks how these parts could have come together without a plan. Researchers have proposed earlier stages in which some components served different functions, and certain flagellar parts resemble those in other bacterial systems. The design argument has to address those proposals. The fact that the motor needs several parts today does not establish that earlier stages could not have functioned differently.\n\nWe know minds can produce instructions and working machines, and we've already considered reasons for believing in an intelligent Creator. That is why I see design as a serious explanation for life's information and machinery. The competing natural explanations still deserve to be tested.",
       "facts": [
         "DNA's four bases occur in sequences that cells use to make proteins and regulate cellular activity. The order affects what the cell does.",
         "The note on the fridge illustrates why we recognize written messages as the work of intelligence. DNA carries biological instructions, which work differently from human language.",
@@ -989,7 +990,7 @@ const questions =[
       ],
       [
         "“If scientists make life in a laboratory, wouldn't that settle the question?”",
-        "It would show that intelligent researchers assembled life under conditions they selected. It might also show that those chemical steps are possible. It would not, on its own, tell us whether the first living thing arose through the same steps without anyone arranging the conditions."
+        "It would show that the chemistry works under the supplied conditions. Researchers being involved does not rule out the same chemistry in nature. We would still need to examine whether those conditions and steps were naturally plausible and whether the result explains the first living system."
       ],
       [
         "“Some parts of the flagellum could have served other functions.”",
@@ -998,7 +999,7 @@ const questions =[
     ],
     "limits": "The note illustrates how information can point to intelligence without making DNA identical to human language. Early life need not have resembled today's DNA-based cells. Lab experiments can test whether particular chemical steps work, while the historical route to the first life remains unresolved. Behe's flagellum argument should be examined on its evidence.",
     "practice": "A friend says, “Scientists are trying to make life from scratch in a lab. If they succeed, won't that show how life began without a Creator?” How would you answer?",
-    "model": "Scientists have proposed ways that chemistry might have led to life, but none has been established as the route the first living system actually took. And when researchers run lab experiments, they are choosing the materials and arranging the conditions. If researchers succeed in making life, they will have shown that the chemistry works under those conditions. That would be an important discovery, though it would not establish exactly how the first living system arose. The instructions in DNA and machinery like the flagellum give me positive reasons to infer design, especially alongside the earlier case for a Creator.",
+    "model": "Scientists have proposed possible ways life began, and laboratory work can test whether particular steps are chemically possible. The fact that researchers arranged an experiment does not mean the same process could never occur naturally. I would ask whether its materials, conditions, and intermediate steps could plausibly occur without researchers setting them up. The instructions in DNA and the machinery that uses them give me positive reasons to consider design, especially alongside the earlier case for a Creator.",
     "sources": [
       [
         "Stephen C. Meyer | Signature in the Cell: The DNA Enigma",
@@ -1104,7 +1105,7 @@ const questions =[
       {
         "after": "body",
         "question": "If researchers eventually produced life from nonliving materials in a lab, what would they have shown?",
-        "answer": "They would have shown what intelligent researchers could achieve under conditions they arranged, and that certain chemistry can work. It would not, by itself, establish that the first life arose by the same route without guidance."
+        "answer": "They would show that the chemistry works under the conditions supplied. To evaluate a proposed natural route, ask whether those materials and conditions could plausibly occur naturally. The experiment alone would not establish the history of the first living system."
       },
       {
         "after": "facts",
@@ -2163,7 +2164,7 @@ const questions =[
     "teaser": "Put the early proclamation, reported appearances, empty tomb, and competing explanations together and ask what best explains the whole pattern.",
     "lesson": {
       "heading": "The evidence and the explanatory comparison",
-      "body": "We started by treating the early Christian writings as historical sources, not as inspired books we had to accept in advance. Now we can ask what best explains the evidence they preserve about Jesus.\n\nOne of the most important pieces is the tradition Paul records in 1 Corinthians 15. Paul says he is passing on something he had received: that Christ died, was buried, was raised, and appeared to Cephas, the Twelve, more than five hundred people, James, all the apostles, and finally Paul. The wording contains traditional material older than Paul's letter, which places the central claim within the first Christian generation. Paul also says in Galatians 1 that he spent time with Peter and met James in Jerusalem. We therefore have an early author who personally knew two people named in the appearance tradition, even though we do not have their own detailed written accounts.\n\nThe appearance reports concern individuals and groups. Paul names more than five hundred people in one report, although that is one early claim, not five hundred separately preserved testimonies. James, Jesus' brother, later became a leader in Jerusalem. Paul went from persecuting Christians to preaching their message after an experience he understood as an encounter with the risen Jesus. We have less direct evidence about James' earlier outlook than we do about Paul's opposition.\n\nThe earliest Christians specifically proclaimed bodily resurrection. As John Granger Cook argues, Paul's language would have meant that Jesus' body was no longer in the grave. That clarifies what the first Christians believed, though it does not independently prove the Gospel account of the empty-tomb discovery.\n\nNow compare the alternatives. People sometimes report vivid experiences of loved ones who have died. A critic might suggest that some followers had such experiences, others shared their conviction, and the stories developed as they were passed on. That is more serious than the claim that everyone simply hallucinated. But the proposed sequence still needs evidence. Paul was not a grieving follower of Jesus. We also have the early bodily-resurrection proclamation, group appearance reports, and the tomb tradition. If the tomb was empty, the theory needs to account for the body. We cannot settle all that merely by showing that bereavement experiences happen.\n\nDeliberate invention has a different problem: it must account for the convictions of people who accepted real costs for proclaiming the resurrection. Sincerity does not prove someone is right, but it is evidence against knowingly making the whole thing up. Moving a body, if the tomb was empty, might explain the missing body; it would not by itself explain the appearance reports.\n\nI think the resurrection explains the evidence better than the alternatives, especially after the case we've made for God. That conclusion comes from comparing explanations, not from ruling out every natural possibility beforehand.",
+      "body": "We started by treating the early Christian writings as historical sources, not as inspired books we had to accept in advance. Now we can ask what best explains the evidence they preserve about Jesus.\n\nOne of the most important pieces is the tradition Paul records in 1 Corinthians 15. Paul says he is passing on something he had received: that Christ died, was buried, was raised, and appeared to Cephas, the Twelve, more than five hundred people, James, all the apostles, and finally Paul. The wording contains traditional material older than Paul's letter, which places the central claim within the first Christian generation. Paul also says in Galatians 1 that he spent time with Peter and met James in Jerusalem. We therefore have an early author who personally knew two people named in the appearance tradition, even though we do not have their own detailed written accounts.\n\nThe appearance reports concern individuals and groups. Paul reports that Christ appeared to more than five hundred people at once (1 Corinthians 15:6). This is one early report, not five hundred separately preserved testimonies. James, Jesus' brother, later became a leader in Jerusalem. Paul went from persecuting Christians to preaching their message after an experience he understood as an encounter with the risen Jesus. We have less direct evidence about James' earlier outlook than we do about Paul's opposition.\n\nThe earliest Christians specifically proclaimed bodily resurrection. As John Granger Cook argues, Paul's language would have meant that Jesus' body was no longer in the grave. That clarifies what the first Christians believed, though it does not independently prove the Gospel account of the empty-tomb discovery.\n\nNow compare the alternatives. People sometimes report vivid experiences of loved ones who have died. A critic might suggest that some followers had such experiences, others shared their conviction, and the stories developed as they were passed on. That is more serious than the claim that everyone simply hallucinated. But the proposed sequence still needs evidence. Paul was not a grieving follower of Jesus. We also have the early bodily-resurrection proclamation, group appearance reports, and the tomb tradition. If the tomb was empty, the theory needs to account for the body. We cannot settle all that merely by showing that bereavement experiences happen.\n\nDeliberate invention has a different problem: it must account for the convictions of people who accepted real costs for proclaiming the resurrection. Sincerity does not prove someone is right, but it is evidence against knowingly making the whole thing up. Moving a body, if the tomb was empty, might explain the missing body; it would not by itself explain the appearance reports.\n\nI think the resurrection explains the evidence better than the alternatives, especially after the case we've made for God. That conclusion comes from comparing explanations, not from ruling out every natural possibility beforehand.",
       "facts": [
         "The 1 Corinthians 15 tradition is one of the earliest pieces of resurrection evidence and names specific witnesses.",
         "Appearance traditions include both individuals and groups and are found in more than one source stream.",
@@ -2932,7 +2933,7 @@ const questions =[
     "teaser": "If Christ authorized apostles, the final historical question is how their witness became written Scripture, why these twenty-seven books were received, and whether their text has been preserved.",
     "lesson": {
       "heading": "From apostolic witness to the New Testament we have",
-      "body": "Jesus sent apostles to carry His witness. But how did their teaching become the New Testament we read? To answer that, we need to look at the writings themselves and at the churches that first received them.\n\nApostolic teaching began to circulate in writing during the first Christian generation. Paul’s letters are the clearest early example. He expects his letters to be read publicly in the churches and can describe his written instruction as carrying the Lord’s authority. Near the end of the first century, 1 Clement points the Corinthian church back to Paul’s earlier letter to them. That shows apostolic writings being preserved and appealed to across churches very early.\n\nBy the second century, we find the same practice in other churches. Justin Martyr describes Christians gathering on Sunday and reading the “memoirs of the apostles” alongside the prophets. Irenaeus argues from Matthew, Mark, Luke, and John as the church’s four Gospels. This does not mean a complete twenty-seven-book list appeared immediately, but it does mean the central books were functioning authoritatively long before fourth-century councils.\n\nThe four Gospels and Paul's letters were widely accepted early. Other books took longer to gain broad agreement. Christians discussed books such as James, Jude, 2 Peter, 2–3 John, and Revelation in some regions. The disagreement should not be hidden. It shows that the church was asking whether a writing genuinely belonged to the apostolic witness rather than accepting every Christian book that circulated.\n\nThe church's role was therefore recognition, not creation. Christians asked whether a book came from an apostle or someone close to the apostolic witness, whether its teaching agreed with what the churches had received, and whether it had been used broadly over time. Mark was traditionally connected with Peter, and Luke with Paul. Those connections help explain why their Gospels were received, but the historical evidence still needs examination. Hebrews shows why the process was not always simple. The book does not identify its author, and early Christians disagreed about who wrote it.\n\nThe Council of Nicaea did not choose the New Testament canon. In the early fourth century, Eusebius, a Christian historian, recorded which books were widely accepted and which were still disputed. James, Jude, 2 Peter, and 2 and 3 John were among those disputed, and he also described disagreement over Revelation. In AD 367, Athanasius, a church leader in Alexandria, listed all twenty-seven New Testament books. These are useful records of how the churches recognized the collection, not proof that a later list made the books inspired. The strongest case is the early apostolic core, together with careful examination of the disputed writings.\n\nOne final question remains: even if these are the right writings, do we still have what their authors wrote? This is where textual criticism comes in. It is the work of comparing surviving copies to reconstruct the earliest wording we can recover. Those copies contain differences because they were made by hand. Having many copies gives scholars something to compare instead of leaving us dependent on one late manuscript. Some readings remain disputed, but the existence of variants does not mean the New Testament text has been lost.\n\nThe New Testament was not assembled out of nowhere at a late council. Apostolic writings circulated early, many were widely recognized, and the remaining books were examined over time. We also have manuscripts that allow us to study what those authors wrote.",
+      "body": "Jesus sent apostles to carry His witness. But how did their teaching become the New Testament we read? To answer that, we need to look at the writings themselves and at the churches that first received them.\n\nApostolic teaching began to circulate in writing during the first Christian generation. Paul’s letters are the clearest early example. He expects his letters to be read publicly in the churches and can describe his written instruction as carrying the Lord’s authority. Near the end of the first century, 1 Clement points the Corinthian church back to Paul’s earlier letter to them. That shows apostolic writings being preserved and appealed to across churches very early.\n\nBy the second century, we find the same practice in other churches. Justin Martyr describes Christians gathering on Sunday and reading the “memoirs of the apostles” alongside the prophets. Irenaeus argues from Matthew, Mark, Luke, and John as the church’s four Gospels. This does not mean a complete twenty-seven-book list appeared immediately, but it does mean the central books were functioning authoritatively long before fourth-century councils.\n\nThe four Gospels and Paul's letters were widely accepted early. Other books took longer to gain broad agreement. Christians discussed books such as James, Jude, 2 Peter, 2–3 John, and Revelation in some regions. The disagreement should not be hidden. It shows that the church was asking whether a writing genuinely belonged to the apostolic witness rather than accepting every Christian book that circulated.\n\nThe church's role was therefore recognition, not creation. Christians asked whether a book came from an apostle or someone close to the apostolic witness, whether its teaching agreed with what the churches had received, and whether it had been used broadly over time. Mark was traditionally connected with Peter, and Luke with Paul. Those connections help explain why their Gospels were received, but the historical evidence still needs examination. Hebrews shows why the process was not always simple. The book does not identify its author, and early Christians disagreed about who wrote it.\n\nThe Council of Nicaea did not choose the New Testament canon. In the early fourth century, Eusebius, a Christian historian, recorded which books were widely accepted and which were still disputed. James, Jude, 2 Peter, and 2 and 3 John were among those disputed, and he also described disagreement over Revelation. James is a useful example: Eusebius records that it was disputed but recognized by many. In AD 367, Athanasius, a church leader in Alexandria, listed James among all twenty-seven New Testament books. These records show a real process of recognition, not that every church agreed from the start. These are useful records of how the churches recognized the collection, not proof that a later list made the books inspired. The strongest case is the early apostolic core, together with careful examination of the disputed writings.\n\nOne final question remains: even if these are the right writings, do we still have what their authors wrote? This is where textual criticism comes in. It is the work of comparing surviving copies to reconstruct the earliest wording we can recover. Those copies contain differences because they were made by hand. Having many copies gives scholars something to compare instead of leaving us dependent on one late manuscript. Some readings remain disputed, but the existence of variants does not mean the New Testament text has been lost. Consider the ending of Mark. Two early Greek manuscripts end at 16:8, while many other manuscripts include verses 9–20. Modern translations often flag this difference. That is a question about the wording of one book, not whether Mark belongs in the New Testament. The resurrection is also taught in other passages, so its case does not rest on the disputed ending.\n\nThe New Testament was not assembled out of nowhere at a late council. Apostolic writings circulated early, many were widely recognized, and the remaining books were examined over time. We also have manuscripts that allow us to study what those authors wrote.",
       "facts": [
         "Paul’s letters were written, circulated, and read publicly within the first Christian generation.",
         "1 Clement, Justin Martyr, and Irenaeus show apostolic writings functioning authoritatively well before fourth-century councils.",
@@ -3060,6 +3061,12 @@ const questions =[
           "url": "https://www.newadvent.org/fathers/2806039.htm",
           "type": "Primary source",
           "why": "Lists all twenty-seven New Testament books, documenting the later recognized collection."
+        },
+        {
+          "type": "Textual criticism",
+          "title": "The Gospel Coalition | Was Mark 16:9–20 Originally Part of Mark’s Gospel?",
+          "why": "Examines evidence for the shorter and longer endings of Mark and why translations flag the variant.",
+          "url": "https://www.thegospelcoalition.org/article/was-mark-16-9-20-originally-mark-gospel/"
         }
       ]
     },
@@ -3092,8 +3099,8 @@ const questions =[
       },
       {
         "after": "body",
-        "question": "What is the difference between a canon question and a textual question?",
-        "answer": "The canon question asks which writings belong to Scripture. The textual question asks what those writings originally said. They are related but different historical problems."
+        "question": "A friend asks why some Bibles mark the ending of Mark while Christians debated whether James belongs in Scripture. Which is a textual question and which is a canon question?",
+        "answer": "The ending of Mark is a textual question about what a received book originally said. James raises a canon question about which writings belong to Scripture."
       }
     ],
     "story": {
@@ -3120,7 +3127,7 @@ const questions =[
     "teaser": "Put the whole case together: from the Creator, to the risen Christ, to the Old and New Testament Scriptures, and finally to why God’s Word can be trusted as true.",
     "lesson": {
       "heading": "The whole argument in one chain",
-      "body": "Here is the whole case in one place: why believe a Creator exists, why trust Jesus, and why receive Scripture as God's Word?\n\nStep 1 gave us several reasons for believing in a necessary, powerful, rational Creator. Design and morality add reasons to think that Creator is intelligent and good. Perfect goodness requires a further argument about God's character; it cannot be inferred from power alone. We need that argument because the final conclusion depends upon God's truthfulness. With the larger case for God in place, miracles cannot simply be ruled out in advance.\n\nWe then treated the New Testament writings first as ancient sources rather than assuming they were inspired. We found positive reasons to take those sources seriously and then asked what particular claims the evidence could establish. There is good historical reason to think Jesus made extraordinary claims about His identity and authority, that He was crucified and died, and that the resurrection best explains the early proclamation, appearance claims, transformed witnesses, and tomb evidence taken together.\n\nThe resurrection is the hinge. We have argued that God raised a particular person whose claims were publicly disputed and who was then executed. If the Creator is good and truthful, He would not authenticate a false claim to speak for Him without a morally sufficient reason. In that setting, the resurrection gives us reason to regard Jesus as God's vindicated authority. That conclusion depends on the historical event and the earlier argument about God's character.\n\nThat authority then leads us to revelation. We have historical reason to think Jesus consistently received Israel’s Scriptures as God’s authoritative Word. The Hebrew Scriptures He received correspond in content to the books of the Protestant Old Testament, though arranged and counted differently.\n\nJesus also established an authorized apostolic witness. The earliest Christian evidence already knows the Twelve and recognized apostles, and apostolic teaching was written, circulated, and received early. The New Testament canon was not invented at Nicaea. Eusebius records several books that remained disputed, and Athanasius later names the familiar twenty-seven. Their agreement did not create divine authority. The argument depends on each writing's real connection to the apostolic witness. The surviving manuscripts allow us to investigate and recover the text.\n\nThat order matters. We did not begin by saying the Bible is inspired and then use it to prove itself. We began with the case for God, investigated Jesus historically, and followed His authority to Scripture.\n\nThere is one more step. If God is perfectly good and truthful, He does not deceive people through His genuine revelation. If Jesus is God's vindicated authority, if His teaching about Scripture and the apostles is historically established, and if the biblical writings genuinely carry that authorized witness, then we have good reason to receive them as God's Word. Those are the links the argument depends on.\n\nThat does not make every reader or translation infallible. We still have to interpret Scripture carefully, pay attention to genre and context, and distinguish what a text actually teaches from what someone may wrongly read into it. Nor does inspiration mean every manuscript copy has been transmitted without a single variant. The claim is about God’s truthful revelation given through human authors and faithfully available to us through the preserved text.\n\nThe aim was never just to win an argument that some Creator exists. It was to ask whether that Creator has spoken. I think the evidence gives us good reason to say He has—in Jesus Christ, and through the Scriptures Jesus received and the apostolic witness He authorized.",
+      "body": "Here is the whole case in one place: why believe a Creator exists, why trust Jesus, and why receive Scripture as God's Word?\n\nStep 1 gave us several reasons for believing in a necessary, powerful, rational Creator. Design and morality add reasons to think that Creator is intelligent and good. Perfect goodness requires a further argument about God's character; it cannot be inferred from power alone. We need that argument because the final conclusion depends upon God's truthfulness. With the larger case for God in place, miracles cannot simply be ruled out in advance.\n\nWe then treated the New Testament writings first as ancient sources rather than assuming they were inspired. We found positive reasons to take those sources seriously and then asked what particular claims the evidence could establish. There is good historical reason to think Jesus made extraordinary claims about His identity and authority, that He was crucified and died, and that the resurrection best explains the early proclamation, appearance claims, transformed witnesses, and tomb evidence taken together.\n\nThe resurrection is the hinge. We have argued that God raised a particular person whose claims were publicly disputed and who was then executed. If the Creator is good and truthful, He would not authenticate a false claim to speak for Him without a morally sufficient reason. In that setting, the resurrection gives us reason to regard Jesus as God's vindicated authority. That conclusion depends on the historical event and the earlier argument about God's character.\n\nThat authority then leads us to revelation. We have historical reason to think Jesus consistently received Israel’s Scriptures as God’s authoritative Word. The Hebrew Scriptures He received correspond in content to the books of the Protestant Old Testament, though arranged and counted differently.\n\nJesus also established an authorized apostolic witness. The earliest Christian evidence already knows the Twelve and recognized apostles, and apostolic teaching was written, circulated, and received early. The New Testament canon was not invented at Nicaea. Eusebius records several books that remained disputed, and Athanasius later names the familiar twenty-seven. Their agreement did not create divine authority. The argument depends on each writing's real connection to the apostolic witness. The surviving manuscripts allow us to investigate and recover the text.\n\nThat order matters. We did not begin by saying the Bible is inspired and then use it to prove itself. We began with the case for God, investigated Jesus historically, and followed His authority to Scripture.\n\nThere is one more step. If God is perfectly good and truthful, He does not deceive people through His genuine revelation. If Jesus is God's vindicated authority, if His teaching about Scripture and the apostles is historically established, and if the biblical writings genuinely carry that authorized witness, then we have good reason to receive them as God's Word. Those are the links the argument depends on.\n\nThat does not make every reader or translation infallible. We still have to interpret Scripture carefully, pay attention to genre and context, and distinguish what a text actually teaches from what someone may wrongly read into it. Nor does inspiration mean every manuscript copy has been transmitted without a single variant. The claim is about God’s truthful revelation given through human authors and faithfully available to us through the preserved text.\n\nThe aim was never just to win an argument that some Creator exists. It was to ask whether that Creator has spoken. I think the evidence gives us good reason to say He has, in Jesus Christ and through the Scriptures Jesus received and the apostolic witness He authorized. Apologetics serves the gospel: Christ died for sinners and rose again (1 Corinthians 15:3–4). Our aim is to speak the truth in love, point people to Him, and call them to repentance and faith with gentleness and respect (Acts 17:30–31; 1 Peter 3:15).",
       "facts": [
         "The course does not assume biblical inspiration in order to establish the resurrection.",
         "The historical case first establishes the authority of the risen Jesus, then asks what He taught and whom He authorized.",
@@ -3648,7 +3655,7 @@ const questions =[
     ],
     "lesson": {
       "heading": "Separate what we observe from what is being inferred",
-      "body": "When someone says, “Evolution is a fact,” the first thing to ask is what they mean by evolution. If they mean that populations change over time, mutations happen, natural selection happens, organisms adapt, and new species can arise, then you do not need to argue with that. Those things are observed.\n\nThe problem comes when those observations are treated as though they automatically prove a much larger claim, that all life descended from a universal common ancestor and that unguided natural processes are sufficient to build every major biological innovation along the way. That conclusion is not the same thing as the observations.\n\nUniversal common ancestry is a claim about life's history. Scientists use fossils, genetics, similarities between organisms, and where species are found to reconstruct that history. Those are real pieces of evidence. Some genetic patterns make a more specific case than similarities in body shape. Certain viruses can leave pieces of their genetic material in an organism's DNA. Scientists have found matching remnants at corresponding places in the DNA of different primates, and they use that evidence to argue for shared ancestry. A common-design account needs to explain those patterns too, not just the features that work alike.\n\nOne way to look at the similarities is common design. If the same engineer makes several machines, you would expect repeated parts and repeated solutions. In the same way, similar body plans, biochemical systems, and genetic structures can also fit the idea of a common Designer. But compatibility isn't enough. We have to compare how well common ancestry and common design explain the specific patterns, including the genetic evidence.\n\nThere is another distinction that matters just as much. Common ancestry and the Darwinian mechanism are not the same claim. Even if someone granted common ancestry for the sake of argument, they would still have to show that mutation, natural selection, and other unguided mechanisms are actually capable of producing the biological information and tightly integrated systems that need to be explained.\n\nThis is where biological information and irreducible complexity matter. DNA is chemistry, but the order of the bases matters. Cells store, copy, read, and use those sequences to carry out biological functions. Cells also contain molecular machines whose basic function depends on multiple coordinated parts. The design question is simple: what kind of cause do we already know can produce information-rich instructions and integrated machinery? Intelligence can.\n\nThat is different from saying, “We do not know how evolution did it, therefore God.” The argument is not supposed to be based only on what we do not know. It points to positive features that intelligence is already known to produce. At the same time, proposed evolutionary pathways still have to explain how the necessary parts, regulation, assembly, and selectable function arose step by step.\n\nThe origin of life is a separate question. Natural selection works once there are living systems that reproduce and pass on differences. It cannot, on its own, explain how the first reproducing system arose.\n\nWorldview matters here too. Science normally looks for natural mechanisms, and that is useful. But that method cannot be turned into the conclusion that only natural causes exist. If God or intelligence is ruled out before the evidence is considered, then of course every pattern will be interpreted only in terms of natural causes.\n\nThe earlier lessons in this course matter for that reason. We have already given independent reasons for believing the universe has a Creator. If that case is good, then design is already a real option before we ever get to biology. We should interpret the biological evidence within the worldview that best explains reality as a whole.\n\nThe Christian does not need to deny real biological change. The issue is whether observed change proves universal common ancestry and whether unguided mechanisms are sufficient to explain biological information, molecular machinery, and the origin of life. I do not think they are.",
+      "body": "When someone says, “Evolution is a fact,” the first thing to ask is what they mean by evolution. If they mean that populations change over time, mutations happen, natural selection happens, organisms adapt, and new species can arise, then you do not need to argue with that. Those things are observed.\n\nThe problem comes when those observations are treated as though they automatically prove a much larger claim, that all life descended from a universal common ancestor and that unguided natural processes are sufficient to build every major biological innovation along the way. That conclusion is not the same thing as the observations.\n\nUniversal common ancestry is a claim about life's history. Scientists use fossils, genetics, similarities between organisms, and where species are found to reconstruct that history. Those are real pieces of evidence. Some genetic patterns make a more specific case than similarities in body shape. Certain viruses can leave pieces of their genetic material in an organism's DNA. Scientists have found matching remnants at corresponding places in the DNA of different primates, and they use that evidence to argue for shared ancestry. Under common ancestry, a viral insertion inherited from a common ancestor should tend to appear at corresponding locations in descendants, forming patterns that can be compared with other evidence of relatedness. Reusing useful features is compatible with common design, but that general idea does not by itself predict the same pattern of inherited-looking viral remnants. A more specific design account would need to explain why that pattern occurs.\n\nOne way to look at the similarities is common design. If the same engineer makes several machines, you would expect repeated parts and repeated solutions. In the same way, similar body plans, biochemical systems, and genetic structures can also fit the idea of a common Designer. But compatibility isn't enough. We have to compare how well common ancestry and common design explain the specific patterns, including the genetic evidence.\n\nThere is another distinction that matters just as much. Common ancestry and the Darwinian mechanism are not the same claim. Even if someone granted common ancestry for the sake of argument, they would still have to show that mutation, natural selection, and other unguided mechanisms are actually capable of producing the biological information and tightly integrated systems that need to be explained.\n\nThis is where biological information and irreducible complexity matter. DNA is chemistry, but the order of the bases matters. Cells store, copy, read, and use those sequences to carry out biological functions. Cells also contain molecular machines whose basic function depends on multiple coordinated parts. The design question is simple: what kind of cause do we already know can produce information-rich instructions and integrated machinery? Intelligence can.\n\nThat is different from saying, “We do not know how evolution did it, therefore God.” The argument is not supposed to be based only on what we do not know. It points to positive features that intelligence is already known to produce. At the same time, proposed evolutionary pathways still have to explain how the necessary parts, regulation, assembly, and selectable function arose step by step.\n\nThe origin of life is a separate question. Natural selection can operate once entities reproduce and pass on differences, even before full cells exist. It does not by itself explain the origin of the first heritable replicating system. Laboratory experiments can test proposed chemical steps, and the involvement of researchers does not make those steps impossible in nature. The question is whether the materials, conditions, and intermediate stages could occur naturally and whether they account for the system we are trying to explain.\n\nWorldview matters here too. Science normally looks for natural mechanisms, and that is useful. But that method cannot be turned into the conclusion that only natural causes exist. If God or intelligence is ruled out before the evidence is considered, then of course every pattern will be interpreted only in terms of natural causes.\n\nThe earlier lessons in this course matter for that reason. We have already given independent reasons for believing the universe has a Creator. If that case is good, then design is already a real option before we ever get to biology. We should interpret the biological evidence within the worldview that best explains reality as a whole.\n\nThe Christian does not need to deny real biological change. The issue is whether observed change proves universal common ancestry and whether unguided mechanisms are sufficient to explain biological information, molecular machinery, and the origin of life. I do not think they are.",
       "facts": [
         "Natural selection and biological variation are observable and are accepted by major creationist ministries.",
         "Observed adaptation or speciation does not by itself establish universal common ancestry.",
@@ -5602,15 +5609,15 @@ const tests = {
       "exp": "An account of why we have moral feelings is not yet an account of whether objective moral duties really exist or what makes them binding."
     },
     {
-      "q": "In 1 Corinthians 15:3–8, Paul records a summary of Jesus' death, burial, resurrection, and appearances that he says he previously received. What is the primary historical significance of this passage?",
+      "q": "If a person has good reason to believe a message is genuinely revealed by a perfectly good and truthful God, what follows?",
       "opts": [
-        "It establishes that Paul personally witnessed each of the events described in the summary.",
-        "It demonstrates that the resurrection accounts in the four Gospels originated independently of one another.",
-        "It provides evidence that the central resurrection proclamation circulated early in the Christian movement.",
-        "It establishes that the earliest Christians possessed a complete written account of Jesus' ministry."
+        "The message is true, so every sincere interpretation of it is equally reliable.",
+        "The message can be trusted only if each claim has separate historical confirmation.",
+        "The message can be trusted as true, though readers can still misunderstand it.",
+        "The message is authoritative because the community that receives it agrees about its meaning."
       ],
       "a": 2,
-      "exp": "Paul's description of receiving and passing on this tradition indicates that the central resurrection proclamation predates his letter to the Corinthians. It is evidence of early Christian belief, not by itself proof of every event it describes."
+      "exp": "God's truthfulness gives reason to trust what He genuinely reveals. It does not make human interpretation infallible."
     },
     {
       "q": "Which kind of evidence would most strengthen a design inference rather than merely point to something complicated?",
@@ -5758,59 +5765,59 @@ const tests = {
       "exp": "If God exists and can act in the world, resurrection cannot simply be ruled out as impossible before the historical evidence is considered."
     },
     {
-      "q": "A friend says, “You were not there when Jesus was crucified, so how can you know it happened?” How should you approach the question?",
+      "q": "Two historians disagree about an ancient execution. A friend says the disagreement means no one can reasonably know what happened. What should you say?",
       "opts": [
-        "Look at the early testimony, how the sources relate to one another, and how well the claim fits what else we know.",
-        "Require an official Roman execution record before accepting the event as historical.",
-        "Use only sources written by people who had no personal interest in the claim.",
-        "Give later reports the same weight as earlier sources as long as they agree."
+        "Disagreement calls for examining the sources and their evidence; it does not settle the historical question.",
+        "Give greater weight to the historian whose conclusion agrees with more of his contemporaries.",
+        "Treat the claim as unknowable until historians reach broad agreement about the event.",
+        "Prefer the account that involves fewer uncertain details, even if it has weaker evidence."
       ],
       "a": 0,
-      "exp": "We know many things about the past without seeing them ourselves. The question is how strong the surviving evidence is."
+      "exp": "Historical knowledge does not require unanimity or personal observation. Compare the evidence and explanations."
     },
     {
-      "q": "Someone asks, “If everything needs a cause, then who caused God?” What is the best response?",
+      "q": "A friend says the Kalam makes God an exception to the rule that everything needs a cause. What is the best reply?",
       "opts": [
-        "God is simply the one exception to the rule that everything needs a cause.",
-        "The question only applies to physical things inside the universe.",
-        "The argument says things that begin to exist need a cause, not that absolutely everything needs one.",
-        "Once we know the universe had a cause, there is no need to ask anything about that cause."
+        "The rule applies to every existing thing except the first cause of reality.",
+        "The rule concerns physical causes; it leaves the cause of God outside the argument.",
+        "The rule concerns things that begin to exist; it does not claim everything has a cause.",
+        "The rule concerns contingent things; it establishes the universe began to exist."
       ],
       "a": 2,
-      "exp": "The argument does not begin with “everything has a cause.” It begins with the narrower claim that whatever begins to exist has a cause."
+      "exp": "Kalam concerns what begins to exist. The contingency argument asks a different question about dependent reality."
     },
     {
-      "q": "Which finding would give the strongest reason to seriously consider design as an explanation?",
+      "q": "A pattern is found in nature. Which finding would most strengthen a design inference?",
       "opts": [
-        "A structure is extremely complex and its origin is not yet fully understood.",
-        "A feature has many tightly connected parts and is very useful to an organism.",
-        "One proposed natural model has difficulty producing the feature in its present form.",
-        "A pattern has features we independently associate with intelligent activity and fits that explanation better than the alternatives being considered."
+        "It is highly ordered and has no obvious immediate practical use.",
+        "Its structure is complex, and a complete natural history remains uncertain.",
+        "It serves a useful function and resembles several other natural patterns.",
+        "It has features known to result from intelligence and fits design better than rivals."
       ],
       "a": 3,
-      "exp": "Complexity, usefulness, or difficulty for one model is not enough by itself. The stronger design argument compares explanations and asks whether the relevant pattern is the kind of thing intelligence is known to produce."
+      "exp": "Complexity or a gap in knowledge is not enough. A design inference compares the explanatory fit of positively identified features."
     },
     {
-      "q": "An atheist tells you, “I do not believe in God, and I still know murder is wrong and try to be a good person.” How does that affect the moral argument?",
+      "q": "A friend says being raised by nonreligious parents taught her to keep promises. What would the moral argument still ask?",
       "opts": [
-        "It disproves the argument because moral knowledge requires belief in God.",
-        "It does not answer the main question, which is why real moral duties exist and bind us at all.",
-        "It shows morality probably comes from whatever rules help a society survive.",
-        "It means the argument only works when everyone agrees about right and wrong."
+        "Whether a religious upbringing would have taught her stronger moral habits.",
+        "What makes keeping a promise genuinely obligatory, beyond what she learned.",
+        "Whether moral habits arose because they helped groups cooperate and survive.",
+        "Whether a person can feel moral obligation without having religious beliefs."
       ],
       "a": 1,
-      "exp": "The argument is not that atheists cannot recognize or practice morality. It asks what makes some things truly right or wrong in the first place."
+      "exp": "Learning and recognizing a moral duty are distinct from what makes the duty objectively binding."
     },
     {
-      "q": "A friend agrees that Jesus was crucified but says, “I am less sure about the empty tomb.” What is the strongest response?",
+      "q": "A friend accepts the evidence for Jesus’ death but is unconvinced by the empty tomb. How should you evaluate the case?",
       "opts": [
-        "That is a fair distinction, so weigh the tomb evidence honestly and consider it alongside the rest of the resurrection evidence.",
-        "Once the crucifixion is established, the empty tomb does not really matter to the resurrection case.",
-        "Because Christians preached the resurrection early, the empty tomb is just as certain as the crucifixion.",
-        "Unless the empty tomb can be proven beyond doubt, there is no historical case for the resurrection."
+        "Weigh the tomb evidence separately, then compare it with the other resurrection evidence.",
+        "Treat the tomb as established because the early Christians believed in bodily resurrection.",
+        "Set the tomb aside and judge the resurrection by the appearance reports alone.",
+        "Postpone evaluating the resurrection until the tomb claim reaches the same confidence as Jesus’ death."
       ],
       "a": 0,
-      "exp": "Not every part of a historical case has exactly the same strength. The resurrection case brings several lines of evidence together rather than pretending they are all equally certain."
+      "exp": "Different pieces of historical evidence may support different levels of confidence. The empty tomb is debated and belongs in a cumulative evaluation."
     },
     {
       "q": "A brain scan shows what happens in someone's brain while he works through an argument. What has the scan not shown by itself?",
@@ -5846,59 +5853,59 @@ const tests = {
       "exp": "A multiverse can be considered as a real competing explanation, but its possibility alone does not settle the issue. It still needs support and comparison with alternatives."
     },
     {
-      "q": "Two ancient writers report the same detail, but historians discover that the second writer probably got it from the first. How should that affect the evidence?",
+      "q": "A historian discovers that one Gospel probably used another for some episodes. What follows for evaluating those episodes?",
       "opts": [
-        "They still count as two separate witnesses because two ancient writings survive.",
-        "The second source becomes worthless because it relied on an earlier source.",
-        "The second source may still be useful, but it does not give us a second independent report.",
-        "It only matters if the two writers use exactly the same words."
+        "The earlier account receives more weight, while the later account adds an independent witness.",
+        "The earlier account remains usable, but the later account should be removed from consideration.",
+        "Shared material does not count as two independent reports; distinct material can be evaluated separately.",
+        "The later account counts independently if it changes the wording or arrangement of the earlier account."
       ],
       "a": 2,
-      "exp": "Two documents are not automatically two independent witnesses. We need to ask where each writer got the information."
+      "exp": "Literary dependence limits independent confirmation but does not eliminate all historical value."
     },
     {
-      "q": "Someone says, “Jesus never walked around saying the exact English sentence ‘I am God,’ so Christians are putting words in his mouth.” What should you examine?",
+      "q": "A critic argues that a title applied to Jesus had several meanings in the first century. What is the strongest way to investigate His identity?",
       "opts": [
-        "The whole picture of what Jesus said, did, claimed authority over, and said about his relationship with the Father.",
-        "John's Gospel alone, since the other Gospels have little to say about Jesus' identity.",
-        "Whether Jesus ever used the title “Son of God,” since that title settles the question by itself.",
-        "Whether one ancient source records Jesus using a sentence that translates exactly as “I am God.”"
+        "Compare His words, actions, claims of authority, and titles in their historical setting.",
+        "Focus on the title’s most common meaning and use that to interpret the other evidence.",
+        "Prefer the earliest recorded title and treat later claims as secondary to the question.",
+        "Ask whether later Christian creeds consistently interpreted the title in the same way."
       ],
       "a": 0,
-      "exp": "Jesus' identity is not based on finding one modern sentence. The case comes from the larger pattern of his words, actions, titles, and claims."
+      "exp": "An ambiguous title needs context. The case for Jesus' identity is cumulative rather than dependent on one phrase."
     },
     {
-      "q": "A biological system stops doing its current job when one of several important parts is removed. What can you reasonably conclude from that observation alone?",
+      "q": "A researcher finds that one part of a molecular machine performs a different job in another organism. What does this contribute to explaining the machine’s origin?",
       "opts": [
-        "Its present parts probably had to arise together because the current function needs all of them.",
-        "Earlier versions with fewer parts could not have been useful enough for natural selection to preserve.",
-        "The observation mainly shows that the system is complicated, not that its parts depend on one another for the present function.",
-        "The parts depend on one another for the system's current job, while its history still has to be investigated."
+        "It establishes that all the parts of the machine once performed that earlier job.",
+        "It undermines the idea that the machine's present function depends on several parts.",
+        "It establishes the machine arose through reuse, though the exact sequence is uncertain.",
+        "It suggests a possible earlier use; the remaining steps to a working machine still need evidence."
       ],
       "a": 3,
-      "exp": "The observation establishes present functional dependence. It does not, by itself, settle which historical pathway best explains how the system arose."
+      "exp": "A component's earlier or alternative function is relevant to a proposed evolutionary route. It neither establishes the entire route nor disproves present functional dependence."
     },
     {
-      "q": "Suppose someone offers an explanation for the resurrection appearances, but it does not explain several of the other facts you have studied. What should you do next?",
+      "q": "A proposed explanation accounts for why the disciples came to believe in appearances. It has difficulty accounting for the early bodily resurrection proclamation and other evidence. What should you do?",
       "opts": [
-        "Prefer it if it uses familiar natural causes, even if it explains less of the total evidence.",
-        "Compare it with other explanations and ask which one handles the whole set of evidence best.",
-        "Set it aside until it can explain every difference and detail in all of the resurrection accounts.",
-        "Judge it mainly by how well it explains the appearances, since that is the fact it was proposed to explain."
+        "Prefer it because its mechanism is familiar, then treat the remaining evidence separately.",
+        "Compare it with alternatives against the whole pattern, including the evidence it leaves unexplained.",
+        "Reject it because an explanation of any one appearance must also explain every historical detail.",
+        "Judge it solely as an explanation of the appearances before considering any competing explanation."
       ],
       "a": 1,
-      "exp": "A serious explanation should be compared with its rivals against the relevant body of evidence, not judged by only the one fact it handles best."
+      "exp": "A rival explanation should be compared with other explanations of the central evidence, not accepted or rejected simply because of one fact."
     },
     {
-      "q": "Why should “liar, lunatic, or Lord” not be used as a quick proof by itself?",
+      "q": "A critic suggests the Gospel writers misunderstood something Jesus said about Himself. How does this affect the liar, lunatic, or Lord argument?",
       "opts": [
-        "Because we cannot learn anything about Jesus' identity from historical evidence.",
-        "Because Jesus' claims matter only after someone already believes the resurrection.",
-        "Because other possibilities, such as legend or misunderstanding, also need to be considered and tested against the evidence.",
-        "Because the argument only works if Jesus directly used the words “I am God.”"
+        "It is another possible character judgment about Jesus alongside the original three options.",
+        "It means the argument should concentrate on Jesus' sincerity rather than His actual claims.",
+        "It challenges whether the claims were accurately reported, so investigate that historical premise first.",
+        "It makes the resurrection evidence irrelevant because Jesus' words cannot be investigated historically."
       ],
       "a": 2,
-      "exp": "The point is not to force someone into three choices. Consider the serious alternatives and then ask which one fits the historical evidence best."
+      "exp": "The trilemma concerns Jesus if He actually made the extraordinary claims. Legend or misunderstanding challenges that premise."
     },
     {
       "q": "Suppose you have good reason to believe that God raised Jesus from the dead after Jesus made extraordinary claims about himself. What would that give you reason to think?",
@@ -5912,15 +5919,15 @@ const tests = {
       "exp": "The resurrection does not make every reported saying automatically authentic. In the setting of Jesus’ claims, however, it functions as God’s vindication of Jesus and His authority."
     },
     {
-      "q": "Someone says, “You are using the Bible to prove the Bible. Isn't that circular?” What is the course's answer?",
+      "q": "A skeptic will read the New Testament as ancient literature but rejects its inspiration. Which approach avoids assuming the conclusion?",
       "opts": [
-        "Start by examining the documents historically, build the case for the risen Jesus, and then ask what that vindicated Jesus taught and whom He authorized.",
-        "First assume the New Testament is God's word, then use its claims about Jesus to show why it is God's word.",
-        "Use only non-Christian sources until the resurrection is established, and then bring the New Testament into the argument.",
-        "Several biblical books can confirm one another, so using them together is enough to avoid circular reasoning."
+        "Investigate the documents historically, then evaluate Jesus’ authority and the writings He authorized.",
+        "Establish that the authors were sincere, then treat their beliefs as evidence of the books' inspiration.",
+        "Use only non-Christian sources to establish Jesus’ resurrection before considering Christian testimony.",
+        "Show that the books support one another, then use their agreement to establish divine authority."
       ],
       "a": 0,
-      "exp": "The documents are first used historically without assuming inspiration. The authority question comes later through the risen Jesus, His view of Scripture, and the apostles He authorized."
+      "exp": "Historical evidence can be evaluated without assuming divine inspiration. The argument for Scripture’s authority requires further steps."
     },
     {
       "q": "Jesus repeatedly treats Israel's Scriptures as God's word and appeals to them as final authority. What does that most directly tell us?",
@@ -5934,26 +5941,26 @@ const tests = {
       "exp": "Jesus' repeated treatment of Scripture supports a high view of its divine authority. Questions about exact canon boundaries and particular interpretations still require separate work."
     },
     {
-      "q": "A friend asks, “Did Jesus personally hand the church a list of the 27 New Testament books?” What is the better explanation?",
+      "q": "A book attributed to an apostle appears among early Christian writings. What would help establish that it belongs in the New Testament?",
       "opts": [
-        "Jesus authorized apostles, so every writing later attributed to an apostle must automatically belong in the New Testament.",
-        "Jesus authorized apostles, and writings tied to their witness were received and recognized over time rather than made authoritative by a later church vote.",
-        "The strongest basis for the canon is simply which books became most widely used by Christians, even without a clear connection to apostolic witness.",
-        "All first-generation Christian writings began with roughly equal authority until the church gradually narrowed the list."
+        "Its attribution to an apostle and its consistency with the teachings of later church councils.",
+        "Evidence of genuine apostolic connection, consistent teaching, and historical reception by the churches.",
+        "Evidence that early Christians found it spiritually helpful, even if its apostolic connection is uncertain.",
+        "Its widespread use and the agreement of later Christian readers about its interpretation."
       ],
       "a": 1,
-      "exp": "The course moves from Christ to His authorized apostles, then to the writings tied to that witness. A large core was recognized early, while a smaller group of books was examined longer."
+      "exp": "Recognition does not create authority. Evaluate whether the writing genuinely carries the apostolic witness and how the early churches received it."
     },
     {
-      "q": "Suppose you have good reason to believe that Scripture really is God's word. Why would that give you reason to trust what it teaches?",
+      "q": "Two Christians interpret the same passage differently. Both agree it is God’s Word. What does God’s truthfulness establish?",
       "opts": [
-        "Because once a text is recognized as revelation, its most obvious reading should normally be accepted without much concern for competing interpretations.",
-        "Because God's truthfulness guarantees that sincere readers will reach the correct interpretation on the important questions.",
-        "Because a perfectly good God is not deceptive, so what He genuinely reveals can be trusted as true even though readers still have to interpret it carefully.",
-        "Because Scripture's authority ultimately rests on how well its teachings fit the Christian beliefs we already hold."
+        "The reading most naturally apparent to both Christians is probably the correct interpretation.",
+        "The disagreement means one must not truly believe that the passage comes from God.",
+        "What God genuinely reveals is true; readers still have to determine what the passage teaches.",
+        "The interpretation best supported by church tradition shares the authority of the inspired text."
       ],
       "a": 2,
-      "exp": "Confidence in Scripture rests on the character of the God who speaks. A truthful revelation does not make readers, translations, or individual manuscript copies infallible."
+      "exp": "The truthfulness of revelation does not guarantee the truthfulness of every interpretation. Careful reading remains necessary."
     }
   ]
 };
